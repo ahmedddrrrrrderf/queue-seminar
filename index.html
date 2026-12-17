@@ -416,7 +416,7 @@
       background: #fff;
     }
 
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
 
     .stat-pill {
       background: var(--blush);
@@ -428,6 +428,80 @@
 
     .stat-pill span { display: block; font-size: 0.74rem; color: var(--text-muted); font-weight: 700; }
     .stat-pill strong { font-size: 1.06rem; color: var(--pink-deep); direction: ltr; display: inline-block; }
+
+    .custom-queue-bar {
+      background: var(--blush);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .custom-queue-bar label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+      white-space: nowrap;
+    }
+
+    .custom-queue-input {
+      flex: 1;
+      min-width: 150px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      background: #fff;
+      direction: ltr;
+      text-align: left;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .custom-queue-input:focus {
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 3px rgba(244,114,182,0.20);
+    }
+
+    .compact-btn {
+      font-family: inherit;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .compact-apply-btn {
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 10px rgba(236, 72, 153, 0.24);
+    }
+
+    .compact-apply-btn:hover {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      transform: translateY(-1px);
+    }
+
+    .compact-rand-btn {
+      background: #fff;
+      color: var(--pink-deep);
+      border: 2px solid var(--border);
+    }
+
+    .compact-rand-btn:hover {
+      background: var(--pink-soft);
+      border-color: var(--border-strong);
+    }
 
     .last-op-banner {
       background: var(--lilac-soft);
@@ -705,13 +779,13 @@
     </header>
 
     <section class="tabs-card">
-      <div class="tabs-label">1) اختاري اسم الطالبة:</div>
+      <div class="tabs-label">الطالبات</div>
       <div class="student-tabs" id="studentTabs"></div>
     </section>
 
     <section class="card" id="toolsCard">
       <div class="card-head">
-        <h2 id="toolsTitle">2) أدوات الطالبة</h2>
+        <h2 id="toolsTitle">الأدوات</h2>
         <span class="badge" id="toolsCountBadge">أداتان</span>
       </div>
 
@@ -766,6 +840,13 @@
           <div class="stat-pill"><span>Size / Max</span><strong id="sizeDisplay">3 / 7</strong></div>
           <div class="stat-pill"><span>Front (الأمام)</span><strong id="frontDisplay">10</strong></div>
           <div class="stat-pill"><span>Rear (الخلف)</span><strong id="rearDisplay">40</strong></div>
+        </div>
+
+        <div class="custom-queue-bar">
+          <label for="customQueueInput">أرقام البداية / الإعادة:</label>
+          <input type="text" id="customQueueInput" class="custom-queue-input" placeholder="مثال: 5, 18, 33, 70" />
+          <button type="button" id="applyCustomQueueBtn" class="compact-btn compact-apply-btn">تعيين وحفظ للإعادة</button>
+          <button type="button" id="randomQueueBtn" class="compact-btn compact-rand-btn">&#127922; عشوائي</button>
         </div>
 
         <div class="last-op-banner" id="lastOpBanner">
@@ -1165,7 +1246,43 @@ def clear_queue(queue):
       { tag: 'الطالبة', name: 'روح وسام', role: 'البحث والحالة والتفريغ (Search / Clear)', ops: ['search', 'status', 'clear'] }
     ];
 
+    // عدّل أرقام البداية / الإعادة الافتراضية هنا لتثبيتها لكل من يفتح الرابط من GitHub
+    const DEFAULT_INITIAL_QUEUE = ['10', '25', '40'];
+
     const STORAGE_KEY = 'queue_seminar_3students_v5';
+    const INIT_QUEUE_KEY = 'queue_seminar_init_queue_v1';
+
+    function formatQueueText(arr) {
+      return `[${arr.join(', ')}]`;
+    }
+
+    function loadInitialQueue() {
+      try {
+        const raw = localStorage.getItem(INIT_QUEUE_KEY);
+        if (!raw) return DEFAULT_INITIAL_QUEUE.slice();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) return DEFAULT_INITIAL_QUEUE.slice();
+        const clean = parsed
+          .map((item) => String(item).trim())
+          .filter((item) => item.length > 0)
+          .slice(0, 12);
+        return clean.length ? clean : DEFAULT_INITIAL_QUEUE.slice();
+      } catch (e) {
+        return DEFAULT_INITIAL_QUEUE.slice();
+      }
+    }
+
+    function saveInitialQueue(arr) {
+      try { localStorage.setItem(INIT_QUEUE_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    function parseQueueInput(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) return [];
+      const hasDelim = /[,،;؛]/.test(trimmed);
+      const parts = hasDelim ? trimmed.split(/[,،;؛]+/) : trimmed.split(/\s+/);
+      return parts.map((p) => p.trim()).filter((p) => p.length > 0);
+    }
 
     function cloneDefaults() {
       return DEFAULT_STUDENTS.map((s) => ({ tag: s.tag, name: s.name, role: s.role, ops: s.ops.slice() }));
@@ -1199,12 +1316,13 @@ def clear_queue(queue):
     }
 
     let students = loadStudents();
+    let initialQueue = loadInitialQueue();
     let activeStudentIdx = 0;
     let activeOpKey = null;
     let isReversed = false;
 
-    let beforeQueue = ['10', '25', '40'];
-    let afterQueue = ['10', '25', '40'];
+    let beforeQueue = initialQueue.slice();
+    let afterQueue = initialQueue.slice();
     let visualEffect = { beforeGlow: {}, afterGlow: {}, afterSoft: {} };
 
     const soundToggleBtnEl = document.getElementById('soundToggleBtn');
@@ -1228,6 +1346,9 @@ def clear_queue(queue):
     const sizeDisplayEl = document.getElementById('sizeDisplay');
     const frontDisplayEl = document.getElementById('frontDisplay');
     const rearDisplayEl = document.getElementById('rearDisplay');
+    const customQueueInputEl = document.getElementById('customQueueInput');
+    const applyCustomQueueBtnEl = document.getElementById('applyCustomQueueBtn');
+    const randomQueueBtnEl = document.getElementById('randomQueueBtn');
     const lastOpBannerEl = document.getElementById('lastOpBanner');
     const flowBeforeEl = document.getElementById('flowBefore');
     const flowAfterEl = document.getElementById('flowAfter');
@@ -1242,6 +1363,11 @@ def clear_queue(queue):
     const saveNamesBtnEl = document.getElementById('saveNamesBtn');
     const resetNamesBtnEl = document.getElementById('resetNamesBtn');
     const cancelNamesBtnEl = document.getElementById('cancelNamesBtn');
+
+    function syncResetControls() {
+      resetBtnEl.textContent = `إعادة ${formatQueueText(initialQueue)}`;
+      customQueueInputEl.value = initialQueue.join(', ');
+    }
 
     function renderSoundButton() {
       soundToggleBtnEl.classList.toggle('is-muted', !soundEnabled);
@@ -1343,7 +1469,7 @@ def clear_queue(queue):
 
     function renderToolsArea() {
       const st = students[activeStudentIdx];
-      toolsTitleEl.textContent = `2) أدوات ${st.name}`;
+      toolsTitleEl.textContent = 'الأدوات';
       const count = st.ops.length;
       toolsCountBadgeEl.textContent = count === 1 ? 'أداة واحدة' : count === 2 ? 'أداتان' : `${count} أدوات`;
 
@@ -1488,7 +1614,7 @@ def clear_queue(queue):
         box.appendChild(idxEl);
 
         const badgeLabel = glowMap[idx] || (softMap && softMap[idx]);
-        if (badgeLabel) {
+        if (typeof badgeLabel === 'string' && badgeLabel) {
           const ch = document.createElement('span');
           ch.className = 'change-tag';
           ch.textContent = badgeLabel;
@@ -1507,6 +1633,68 @@ def clear_queue(queue):
       renderFlowLabels(flowAfterEl);
       renderTrack(beforeTrackEl, beforeQueue, visualEffect.beforeGlow, {}, 'كان الطابور فارغاً قبل العملية []');
       renderTrack(afterTrackEl, afterQueue, visualEffect.afterGlow, visualEffect.afterSoft, 'الطابور فارغ حالياً []');
+    }
+
+    function applyCustomQueue() {
+      const items = parseQueueInput(customQueueInputEl.value);
+      if (items.length === 0) {
+        playSfx('error');
+        logOutput('يرجى كتابة رقم أو قيمة واحدة على الأقل (مثال: 5, 18, 33) أو استخدام أداة Clear لتفريغ الطابور.', 'err');
+        customQueueInputEl.focus();
+        return;
+      }
+      if (items.length > 12) {
+        playSfx('error');
+        logOutput('الحد الأقصى للطابور هو 12 عنصراً — يرجى تقليل عدد العناصر.', 'err');
+        customQueueInputEl.focus();
+        return;
+      }
+      let currentMax = getMaxSize();
+      if (items.length > currentMax) {
+        currentMax = items.length;
+        maxSizeInputEl.value = String(currentMax);
+        if (activeOpKey === 'isfull') valueInputEl.value = String(currentMax);
+      }
+      initialQueue = items.slice();
+      saveInitialQueue(initialQueue);
+      beforeQueue = initialQueue.slice();
+      afterQueue = initialQueue.slice();
+      visualEffect = { beforeGlow: {}, afterGlow: {}, afterSoft: {} };
+      initialQueue.forEach((_, i) => { visualEffect.afterSoft[i] = 'جديد'; });
+      syncResetControls();
+      const qText = formatQueueText(initialQueue);
+      playSfx('save');
+      lastOpBannerEl.textContent = `تم تعيين الطابور وأرقام الإعادة إلى ${qText}.`;
+      renderQueues();
+      logOutput(`تعيين مخصّص → تم تحديث الطابور وقيم الإعادة إلى ${qText} (Max=${currentMax}).`, 'ok');
+    }
+
+    function generateRandomQueue() {
+      const currentMax = getMaxSize();
+      const count = currentMax >= 3
+        ? Math.floor(Math.random() * (Math.min(5, currentMax) - 2)) + 3
+        : currentMax;
+      const nums = [];
+      const used = new Set();
+      while (nums.length < count) {
+        const n = Math.floor(Math.random() * 99) + 1;
+        if (!used.has(n)) {
+          used.add(n);
+          nums.push(String(n));
+        }
+      }
+      initialQueue = nums.slice();
+      saveInitialQueue(initialQueue);
+      beforeQueue = initialQueue.slice();
+      afterQueue = initialQueue.slice();
+      visualEffect = { beforeGlow: {}, afterGlow: {}, afterSoft: {} };
+      initialQueue.forEach((_, i) => { visualEffect.afterSoft[i] = 'جديد'; });
+      syncResetControls();
+      const qText = formatQueueText(initialQueue);
+      playSfx('found');
+      lastOpBannerEl.textContent = `تم توليد طابور عشوائي جديد ${qText} وحفظه لزر الإعادة.`;
+      renderQueues();
+      logOutput(`عشوائي → تم توليد الطابور ${qText} وحفظه لزر الإعادة.`, 'ok');
     }
 
     function runOperation() {
@@ -1640,14 +1828,19 @@ def clear_queue(queue):
     runBtnEl.addEventListener('click', runOperation);
     valueInputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') runOperation(); });
 
+    applyCustomQueueBtnEl.addEventListener('click', applyCustomQueue);
+    customQueueInputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') applyCustomQueue(); });
+    randomQueueBtnEl.addEventListener('click', generateRandomQueue);
+
     resetBtnEl.addEventListener('click', () => {
       playSfx('reset');
-      beforeQueue = ['10', '25', '40'];
-      afterQueue = ['10', '25', '40'];
+      beforeQueue = initialQueue.slice();
+      afterQueue = initialQueue.slice();
       visualEffect = { beforeGlow: {}, afterGlow: {}, afterSoft: {} };
-      lastOpBannerEl.textContent = 'تمت إعادة الطابور إلى القيم الابتدائية [10, 25, 40].';
+      const qText = formatQueueText(initialQueue);
+      lastOpBannerEl.textContent = `تمت إعادة الطابور إلى القيم الابتدائية ${qText}.`;
       renderQueues();
-      logOutput('Reset → إعادة تعيين الطابور إلى [10, 25, 40].', 'info');
+      logOutput(`Reset → إعادة تعيين الطابور إلى ${qText}.`, 'info');
     });
 
     maxSizeInputEl.addEventListener('change', () => {
@@ -1782,7 +1975,12 @@ def clear_queue(queue):
       renderToolsArea();
     });
 
+    if (initialQueue.length > getMaxSize()) {
+      maxSizeInputEl.value = String(Math.min(12, initialQueue.length));
+    }
+
     renderSoundButton();
+    syncResetControls();
     renderStudentTabs();
     renderToolsArea();
     renderQueues();
