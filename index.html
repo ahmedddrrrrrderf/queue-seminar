@@ -22,15 +22,10 @@
       --lilac-soft: #f3e8ff;
       --text-main: #5b234f;
       --text-muted: #8e5a82;
-
-      /* خلفية ساحة الطابور: وردي باستيل أغنى قليلاً ليظهر التوهج الأبيض بوضوح تام */
       --stage-bg: linear-gradient(135deg, #f497bc 0%, #f3b2d2 52%, #dfb4f8 100%);
       --stage-border: #ec6ba4;
-
-      /* صندوق كود فاتح وناعم غير عتم */
       --code-bg: #fff6fa;
       --code-header: #fce7f3;
-
       --ok-bg: #ecfdf5;
       --ok-text: #047857;
       --ok-border: #a7f3d0;
@@ -40,16 +35,11 @@
       --info-bg: #fdf2f8;
       --info-text: #9d174d;
       --info-border: #fbcfe8;
-
       --shadow-card: 0 12px 30px rgba(236, 72, 153, 0.10);
       --shadow-btn: 0 8px 18px rgba(236, 72, 153, 0.28);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
@@ -60,10 +50,7 @@
       line-height: 1.6;
     }
 
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1240px; margin: 0 auto; }
 
     .header {
       background: var(--card);
@@ -88,22 +75,12 @@
       gap: 10px;
     }
 
-    .header-title p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-top: 2px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .header-title p { color: var(--text-muted); font-size: 0.94rem; margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 
     .fifo-pill {
       background: linear-gradient(135deg, #f472b6, #ec4899);
-      color: #ffffff;
+      color: #fff;
       padding: 8px 18px;
       border-radius: 999px;
       font-weight: 800;
@@ -125,116 +102,80 @@
       transition: all 0.2s ease;
     }
 
-    .edit-names-btn:hover {
-      background: var(--pink-soft);
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
+    .edit-names-btn:hover { background: var(--pink-soft); border-color: var(--border-strong); transform: translateY(-1px); }
+
+    .sound-btn.is-muted {
+      background: #faf5f8;
+      color: var(--text-muted);
+      border-color: #e5d2de;
+      opacity: 0.9;
     }
 
-    .tabs-card {
+    .tabs-card, .card {
       background: var(--card);
       border: 2px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
+      border-radius: 24px;
+      padding: 18px 20px;
       box-shadow: var(--shadow-card);
       margin-bottom: 18px;
     }
 
-    .tabs-label {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      font-weight: 700;
-      margin-bottom: 10px;
-      padding-right: 4px;
-    }
+    .tabs-label { font-size: 0.86rem; color: var(--text-muted); font-weight: 700; margin-bottom: 12px; padding-right: 4px; }
 
-    .student-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 680px) {
-      .student-tabs {
-        grid-template-columns: 1fr;
-      }
-    }
+    .student-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 720px) { .student-tabs { grid-template-columns: 1fr; } }
 
     .student-btn {
       font-family: inherit;
       background: var(--blush);
       border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
+      border-radius: 22px;
+      padding: 16px 14px 14px;
       cursor: pointer;
       text-align: center;
       color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       transition: all 0.22s ease;
     }
 
-    .student-btn:hover {
-      background: var(--pink-soft);
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
+    .student-btn:hover { background: var(--pink-soft); border-color: var(--border-strong); transform: translateY(-3px); }
 
     .student-btn.active {
-      background: linear-gradient(135deg, #f472b6 0%, #ec4899 65%, #d946ef 100%);
+      background: linear-gradient(145deg, #f472b6 0%, #ec4899 65%, #d946ef 100%);
       border-color: #db2777;
-      color: #ffffff;
+      color: #fff;
       box-shadow: var(--shadow-btn);
     }
+
+    .st-avatar {
+      width: 92px;
+      height: 92px;
+      margin-bottom: 8px;
+      border-radius: 50%;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      filter: drop-shadow(0 6px 12px rgba(236, 72, 153, 0.20));
+    }
+
+    .st-avatar svg { width: 100%; height: 100%; display: block; }
+    .student-btn:hover .st-avatar { transform: translateY(-3px) scale(1.05); }
+    .student-btn.active .st-avatar { transform: scale(1.06); filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.85)); }
 
     .student-btn .st-num {
       display: inline-block;
       font-size: 0.72rem;
       font-weight: 800;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255,255,255,0.86);
       color: var(--pink-deep);
       padding: 2px 10px;
       border-radius: 999px;
       margin-bottom: 4px;
     }
 
-    .student-btn.active .st-num {
-      background: rgba(255, 255, 255, 0.28);
-      color: #ffffff;
-    }
-
-    .student-btn .st-name {
-      display: block;
-      font-weight: 800;
-      font-size: 1.08rem;
-    }
-
-    .student-btn .st-role {
-      display: block;
-      font-size: 0.82rem;
-      opacity: 0.92;
-      margin-top: 2px;
-    }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 18px;
-    }
+    .student-btn.active .st-num { background: rgba(255,255,255,0.28); color: #fff; }
+    .student-btn .st-name { display: block; font-weight: 800; font-size: 1.12rem; }
+    .student-btn .st-role { display: block; font-size: 0.82rem; opacity: 0.92; margin-top: 2px; }
 
     .card-head {
       display: flex;
@@ -247,11 +188,7 @@
       padding-bottom: 10px;
     }
 
-    .card-head h2 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--pink-deep);
-    }
+    .card-head h2 { font-size: 1.12rem; font-weight: 800; color: var(--pink-deep); }
 
     .badge {
       background: var(--pink-soft);
@@ -263,41 +200,103 @@
       direction: ltr;
     }
 
-    .sub-ops {
+    .tools-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .tool-btn {
+      font-family: inherit;
+      background: #fff9fc;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .tool-btn:hover { background: var(--pink-soft); border-color: var(--border-strong); transform: translateY(-2px); }
+
+    .tool-btn.active {
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+      border-color: var(--pink-hover);
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .tool-btn-name { font-weight: 800; font-size: 0.96rem; display: block; }
+    .tool-btn-hint { font-size: 0.76rem; color: var(--text-muted); display: block; margin-top: 2px; }
+    .tool-btn.active .tool-btn-hint { color: rgba(255,255,255,0.9); }
+
+    .tool-arrow {
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .tool-btn.active .tool-arrow { background: rgba(255,255,255,0.28); color: #fff; transform: rotate(180deg); }
+
+    .tool-placeholder {
+      margin-top: 14px;
+      background: var(--blush);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .active-tool-panel {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1.5px dashed var(--border);
+      grid-template-columns: 1.08fr 1fr;
+      gap: 16px;
+      align-items: start;
+      animation: panelFade 0.22s ease;
+    }
+
+    .active-tool-panel.open { display: grid; }
+    @media (max-width: 900px) { .active-tool-panel { grid-template-columns: 1fr; } }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-title-row {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .op-chip {
-      font-family: inherit;
-      background: #fff;
-      color: var(--text-main);
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .op-chip:hover {
-      background: var(--pink-soft);
-      border-color: var(--border-strong);
-    }
-
-    .op-chip.active {
-      background: var(--pink-soft);
-      border-color: var(--pink-main);
-      color: var(--pink-deep);
-      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.16);
-    }
+    .panel-title-row h3 { font-size: 1.06rem; font-weight: 800; color: var(--pink-deep); }
 
     .op-desc {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       margin-bottom: 14px;
       background: var(--blush);
       padding: 10px 14px;
@@ -305,17 +304,8 @@
       border-right: 4px solid var(--pink-main);
     }
 
-    .control-box {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .input-label {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
+    .control-box { display: flex; flex-direction: column; gap: 10px; }
+    .input-label { font-size: 0.86rem; font-weight: 700; color: var(--text-main); }
 
     .value-input {
       width: 100%;
@@ -330,29 +320,17 @@
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .value-input:focus {
-      border-color: var(--pink-main);
-      box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.22);
-    }
+    .value-input:focus { border-color: var(--pink-main); box-shadow: 0 0 0 4px rgba(244,114,182,0.22); }
+    .value-input:disabled { background: #fdf2f8; color: #b48aaa; cursor: not-allowed; }
 
-    .value-input:disabled {
-      background: #fdf2f8;
-      color: #b48aaa;
-      cursor: not-allowed;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .run-btn {
       flex: 1;
       min-width: 170px;
       font-family: inherit;
       background: linear-gradient(135deg, #f472b6, #ec4899);
-      color: #ffffff;
+      color: #fff;
       border: none;
       border-radius: 14px;
       padding: 12px 20px;
@@ -363,10 +341,7 @@
       transition: transform 0.15s, background 0.15s;
     }
 
-    .run-btn:hover {
-      background: linear-gradient(135deg, #ec4899, #db2777);
-      transform: translateY(-1px);
-    }
+    .run-btn:hover { background: linear-gradient(135deg, #ec4899, #db2777); transform: translateY(-1px); }
 
     .secondary-btn {
       font-family: inherit;
@@ -381,26 +356,53 @@
       transition: all 0.18s ease;
     }
 
-    .secondary-btn:hover {
-      background: var(--pink-soft);
-      border-color: var(--border-strong);
-    }
+    .secondary-btn:hover { background: var(--pink-soft); border-color: var(--border-strong); }
 
-    .queue-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .code-wrap { border: 2px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--code-bg); }
 
-    .max-wrap {
+    .code-topbar {
+      background: var(--code-header);
+      padding: 8px 14px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border);
+      direction: ltr;
+    }
+
+    .code-dots { display: flex; gap: 6px; }
+    .code-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-1 { background: #fb7185; }
+    .dot-2 { background: #f472b6; }
+    .dot-3 { background: #c084fc; }
+
+    .code-file { font-family: 'Fira Code', 'Consolas', monospace; font-size: 0.78rem; font-weight: 600; color: var(--pink-deep); }
+
+    .code-box {
+      direction: ltr;
+      text-align: left;
+      background: var(--code-bg);
+      color: #5b234f;
+      font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+      font-variant-ligatures: none;
       font-size: 0.84rem;
-      color: var(--text-muted);
-      font-weight: 700;
+      padding: 14px 16px;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.7;
     }
+
+    .tok-com { color: #9c7295; font-style: italic; }
+    .tok-kw { color: #db2777; font-weight: 600; }
+    .tok-str { color: #9333ea; }
+    .tok-fn { color: #be123c; font-weight: 600; }
+    .tok-num { color: #0e7490; font-weight: 600; }
+
+    .main-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 18px; align-items: start; }
+    @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
+
+    .queue-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .max-wrap { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--text-muted); font-weight: 700; }
 
     .max-input {
       width: 58px;
@@ -414,12 +416,7 @@
       background: #fff;
     }
 
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
 
     .stat-pill {
       background: var(--blush);
@@ -429,19 +426,8 @@
       text-align: center;
     }
 
-    .stat-pill span {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .stat-pill strong {
-      font-size: 1.06rem;
-      color: var(--pink-deep);
-      direction: ltr;
-      display: inline-block;
-    }
+    .stat-pill span { display: block; font-size: 0.74rem; color: var(--text-muted); font-weight: 700; }
+    .stat-pill strong { font-size: 1.06rem; color: var(--pink-deep); direction: ltr; display: inline-block; }
 
     .last-op-banner {
       background: var(--lilac-soft);
@@ -461,30 +447,20 @@
       border-radius: 20px;
       padding: 14px 14px 16px;
       margin-bottom: 14px;
-      box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 2px 10px rgba(255,255,255,0.35);
     }
 
-    .queue-stage:last-child {
-      margin-bottom: 0;
-    }
-
-    .stage-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
+    .queue-stage:last-child { margin-bottom: 0; }
+    .stage-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 
     .stage-title {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255,255,255,0.92);
       color: var(--pink-deep);
       padding: 3px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 800;
-      box-shadow: 0 2px 8px rgba(190, 24, 93, 0.12);
+      box-shadow: 0 2px 8px rgba(190,24,93,0.12);
     }
 
     .flow-labels {
@@ -496,20 +472,17 @@
       color: #5b1846;
       padding: 5px 4px 0;
       direction: ltr;
-      unicode-bidi: isolate;
     }
 
     .flow-labels span {
+      direction: ltr;
       unicode-bidi: isolate;
-      background: rgba(255, 255, 255, 0.48);
+      background: rgba(255,255,255,0.52);
       padding: 2px 10px;
       border-radius: 999px;
     }
 
-    .queue-scroll {
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
+    .queue-scroll { overflow-x: auto; padding-bottom: 2px; }
 
     .queue-track {
       display: flex;
@@ -522,16 +495,14 @@
       direction: ltr;
     }
 
-    .queue-track.dir-rtl {
-      flex-direction: row-reverse;
-    }
+    .queue-track.dir-rtl { flex-direction: row-reverse; }
 
     .empty-msg {
       width: 100%;
       text-align: center;
       color: #6b1d4a;
-      background: rgba(255, 255, 255, 0.7);
-      border: 1.5px dashed rgba(190, 24, 93, 0.35);
+      background: rgba(255,255,255,0.72);
+      border: 1.5px dashed rgba(190,24,93,0.35);
       border-radius: 14px;
       padding: 14px;
       font-weight: 800;
@@ -544,7 +515,7 @@
       min-width: 78px;
       height: 70px;
       padding: 0 14px;
-      background: rgba(255, 242, 248, 0.92);
+      background: rgba(255,242,248,0.92);
       border: 2.5px solid #f472b6;
       border-radius: 18px;
       display: flex;
@@ -554,37 +525,19 @@
       font-weight: 800;
       font-size: 1.15rem;
       color: var(--pink-deep);
-      box-shadow: 0 6px 14px rgba(190, 24, 93, 0.14);
+      box-shadow: 0 6px 14px rgba(190,24,93,0.14);
       transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
 
-    .q-item .idx {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      font-weight: 700;
-      margin-top: -2px;
-    }
+    .q-item .idx { font-size: 0.68rem; color: var(--text-muted); font-weight: 700; margin-top: -2px; }
+    .q-item.is-front { border-color: #ec4899; }
+    .q-item.is-rear { border-color: #a855f7; }
 
-    .q-item.is-front {
-      border-color: #ec4899;
-    }
+    .shine-layer { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
 
-    .q-item.is-rear {
-      border-color: #a855f7;
-    }
-
-    .shine-layer {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    /* التوهج الأبيض المشعّ للعنصر المتغيّر */
     .q-item.is-glow {
-      background: #ffffff;
-      border-color: #ffffff;
+      background: #fff;
+      border-color: #fff;
       color: #be185d;
       transform: translateY(-2px) scale(1.07);
       z-index: 4;
@@ -598,37 +551,20 @@
       left: -120%;
       width: 75%;
       height: 100%;
-      background: linear-gradient(
-        110deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.96) 50%,
-        rgba(255, 255, 255, 0) 100%
-      );
+      background: linear-gradient(110deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.96) 50%, rgba(255,255,255,0) 100%);
       animation: whiteSweep 2.1s ease-in-out infinite;
     }
 
     .q-item.is-glow-soft {
       background: #fffdff;
-      border-color: rgba(255, 255, 255, 0.95);
+      border-color: rgba(255,255,255,0.95);
       z-index: 2;
-      box-shadow:
-        0 0 0 2px rgba(255, 255, 255, 0.9),
-        0 0 18px 6px rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.9), 0 0 18px 6px rgba(255,255,255,0.8);
     }
 
     @keyframes whiteGlowPulse {
-      0%, 100% {
-        box-shadow:
-          0 0 0 3px rgba(255, 255, 255, 0.98),
-          0 0 20px 8px rgba(255, 255, 255, 0.96),
-          0 0 38px 14px rgba(255, 255, 255, 0.78);
-      }
-      50% {
-        box-shadow:
-          0 0 0 5px rgba(255, 255, 255, 1),
-          0 0 30px 12px rgba(255, 255, 255, 1),
-          0 0 54px 20px rgba(255, 255, 255, 0.94);
-      }
+      0%, 100% { box-shadow: 0 0 0 3px rgba(255,255,255,0.98), 0 0 20px 8px rgba(255,255,255,0.96), 0 0 38px 14px rgba(255,255,255,0.78); }
+      50% { box-shadow: 0 0 0 5px rgba(255,255,255,1), 0 0 30px 12px rgba(255,255,255,1), 0 0 54px 20px rgba(255,255,255,0.94); }
     }
 
     @keyframes whiteSweep {
@@ -643,9 +579,9 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
-      color: #ffffff;
+      color: #fff;
       white-space: nowrap;
-      box-shadow: 0 3px 8px rgba(157, 23, 77, 0.18);
+      box-shadow: 0 3px 8px rgba(157,23,77,0.18);
     }
 
     .ptr-front { background: #ec4899; }
@@ -659,82 +595,14 @@
       font-weight: 800;
       padding: 2px 9px;
       border-radius: 999px;
-      background: #ffffff;
+      background: #fff;
       color: var(--pink-deep);
       white-space: nowrap;
       direction: rtl;
-      box-shadow:
-        0 0 12px rgba(255, 255, 255, 0.98),
-        0 2px 6px rgba(190, 24, 93, 0.16);
+      box-shadow: 0 0 12px rgba(255,255,255,0.98), 0 2px 6px rgba(190,24,93,0.16);
     }
 
-    /* كود بايثون فاتح ومتناسق */
-    .code-wrap {
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      background: var(--code-bg);
-    }
-
-    .code-topbar {
-      background: var(--code-header);
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1.5px solid var(--border);
-      direction: ltr;
-    }
-
-    .code-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .code-dots span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-
-    .dot-1 { background: #fb7185; }
-    .dot-2 { background: #f472b6; }
-    .dot-3 { background: #c084fc; }
-
-    .code-file {
-      font-family: 'Fira Code', 'Consolas', monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--pink-deep);
-    }
-
-    .code-box {
-      direction: ltr;
-      text-align: left;
-      background: var(--code-bg);
-      color: #5b234f;
-      font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
-      font-size: 0.85rem;
-      padding: 16px;
-      overflow-x: auto;
-      white-space: pre;
-      line-height: 1.72;
-    }
-
-    .tok-com { color: #9c7295; font-style: italic; }
-    .tok-kw { color: #db2777; font-weight: 600; }
-    .tok-str { color: #9333ea; }
-    .tok-fn { color: #be123c; font-weight: 600; }
-    .tok-num { color: #0e7490; font-weight: 600; }
-
-    .output-log {
-      max-height: 270px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-left: 4px;
-    }
+    .output-log { max-height: 410px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-left: 4px; }
 
     .log-item {
       padding: 10px 12px;
@@ -748,36 +616,15 @@
       border: 1.5px solid transparent;
     }
 
-    .log-item.ok {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border-color: var(--ok-border);
-    }
-
-    .log-item.err {
-      background: var(--err-bg);
-      color: var(--err-text);
-      border-color: var(--err-border);
-    }
-
-    .log-item.info {
-      background: var(--info-bg);
-      color: var(--info-text);
-      border-color: var(--info-border);
-    }
-
-    .log-time {
-      font-size: 0.72rem;
-      opacity: 0.75;
-      direction: ltr;
-      white-space: nowrap;
-      margin-top: 2px;
-    }
+    .log-item.ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .log-item.err { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
+    .log-item.info { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .log-time { font-size: 0.72rem; opacity: 0.75; direction: ltr; white-space: nowrap; margin-top: 2px; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(244, 114, 182, 0.28);
+      background: rgba(244,114,182,0.28);
       backdrop-filter: blur(5px);
       display: none;
       align-items: center;
@@ -786,82 +633,61 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
-      background: #ffffff;
+      background: #fff;
       border: 2px solid var(--border);
       border-radius: 24px;
-      padding: 22px;
+      padding: 20px;
       width: 100%;
-      max-width: 480px;
-      box-shadow: 0 20px 50px rgba(219, 39, 119, 0.22);
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(219,39,119,0.22);
     }
 
-    .modal-card h3 {
-      color: var(--pink-deep);
-      font-size: 1.2rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
+    .modal-card h3 { color: var(--pink-deep); font-size: 1.18rem; font-weight: 800; margin-bottom: 4px; }
+    .modal-card p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px; }
 
-    .modal-card p {
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      margin-bottom: 14px;
-    }
+    .edit-group { background: var(--blush); border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+    .edit-group > label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--pink-deep); margin-bottom: 5px; }
 
-    .edit-group {
-      background: var(--blush);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
+    .edit-row { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 8px; margin-bottom: 8px; }
+    @media (max-width: 480px) { .edit-row { grid-template-columns: 1fr; } }
 
-    .edit-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--pink-deep);
-      margin-bottom: 4px;
-    }
+    .edit-row-full { margin-bottom: 8px; }
 
-    .edit-row {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 8px;
-    }
-
-    .edit-row input {
+    .edit-row input, .edit-row-full input {
+      width: 100%;
       padding: 8px 10px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-main);
       outline: none;
     }
 
-    .edit-row input:focus {
-      border-color: var(--pink-main);
+    .edit-row input:focus, .edit-row-full input:focus { border-color: var(--pink-main); }
+
+    .ops-check-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ops-check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
+    .ops-check-item input { accent-color: var(--pink-main); }
+    .modal-err { color: var(--err-text); background: var(--err-bg); border: 1px solid var(--err-border); border-radius: 10px; padding: 8px 10px; font-size: 0.84rem; font-weight: 700; display: none; margin-top: 8px; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   </style>
 </head>
 <body>
@@ -869,132 +695,114 @@
     <header class="header">
       <div class="header-title">
         <h1><span>&#127800;</span> مختبر الطابور التفاعلي (Queue)</h1>
-        <p>تطبيق عملي لسيمنار هياكل البيانات — يعرض حالة الطابور قبل وبعد مع توهج أبيض للتغييرات</p>
+        <p>تطبيق عملي لسيمنار هياكل البيانات</p>
       </div>
       <div class="header-actions">
-        <button type="button" id="openEditBtn" class="edit-names-btn">&#9998; تعديل أسماء الطالبات</button>
+        <button type="button" id="soundToggleBtn" class="edit-names-btn sound-btn" aria-pressed="true">&#128266; الصوت: شغّال</button>
+        <button type="button" id="openEditBtn" class="edit-names-btn">&#9998; تعديل الأسماء والأدوات</button>
         <div class="fifo-pill">FIFO: First In, First Out</div>
       </div>
     </header>
 
     <section class="tabs-card">
-      <div class="tabs-label">اختاري اسم الطالبة للانتقال إلى جزئها في العرض العملي:</div>
+      <div class="tabs-label">1) اختاري اسم الطالبة:</div>
       <div class="student-tabs" id="studentTabs"></div>
     </section>
 
-    <div class="main-grid">
-      <div>
-        <section class="card">
-          <div class="card-head">
-            <h2 id="activeTitle">العملية</h2>
+    <section class="card" id="toolsCard">
+      <div class="card-head">
+        <h2 id="toolsTitle">2) أدوات الطالبة</h2>
+        <span class="badge" id="toolsCountBadge">أداتان</span>
+      </div>
+
+      <div class="tools-row" id="toolsRow"></div>
+
+      <div class="tool-placeholder" id="toolPlaceholder">
+        اضغطي على أي أداة من الأدوات أعلاه لإظهار كود البايثون الخاص بها والتنفيذ العملي.
+      </div>
+
+      <div class="active-tool-panel" id="activeToolPanel">
+        <div>
+          <div class="panel-title-row">
+            <h3 id="activeTitle">العملية</h3>
             <span class="badge" id="complexityBadge">Time: O(1)</span>
           </div>
-
-          <div class="sub-ops" id="subOpsBar"></div>
           <p class="op-desc" id="activeDesc"></p>
 
           <div class="control-box">
-            <label class="input-label" for="valueInput" id="inputHint">أدخلي قيمة أو رقم لتنفيذ العملية:</label>
+            <label class="input-label" for="valueInput" id="inputHint">أدخلي قيمة أو رقم:</label>
             <input type="text" id="valueInput" class="value-input" placeholder="مثال: 55" />
             <div class="btn-row">
               <button type="button" id="runBtn" class="run-btn">Run | تنفيذ العملية</button>
               <button type="button" id="resetBtn" class="secondary-btn">إعادة [10, 25, 40]</button>
             </div>
           </div>
-        </section>
+        </div>
 
-        <section class="card">
-          <div class="card-head">
-            <h2>الطابور (قبل العملية / بعد العملية)</h2>
-            <div class="queue-toolbar">
-              <div class="max-wrap">
-                <label for="maxSizeInput">Max:</label>
-                <input type="number" id="maxSizeInput" class="max-input" min="1" max="12" value="7" />
-              </div>
-              <button type="button" id="flipDirBtn" class="secondary-btn" style="padding:5px 12px; font-size:0.78rem;">عكس الاتجاه</button>
-            </div>
+        <div class="code-wrap">
+          <div class="code-topbar">
+            <div class="code-dots"><span class="dot-1"></span><span class="dot-2"></span><span class="dot-3"></span></div>
+            <span class="code-file" id="codeFileLabel">enqueue.py</span>
           </div>
-
-          <div class="stats-row">
-            <div class="stat-pill">
-              <span>Size / Max</span>
-              <strong id="sizeDisplay">3 / 7</strong>
-            </div>
-            <div class="stat-pill">
-              <span>Front (الأمام)</span>
-              <strong id="frontDisplay">10</strong>
-            </div>
-            <div class="stat-pill">
-              <span>Rear (الخلف)</span>
-              <strong id="rearDisplay">40</strong>
-            </div>
-          </div>
-
-          <div class="last-op-banner" id="lastOpBanner">
-            الحالة الابتدائية جاهزة — اضغطي Run لمشاهدة التوهج الأبيض عند التغيير.
-          </div>
-
-          <div class="queue-stage">
-            <div class="stage-header">
-              <span class="stage-title">قبل العملية (Before)</span>
-            </div>
-            <div class="flow-labels" id="flowBefore"></div>
-            <div class="queue-scroll">
-              <div class="queue-track" id="beforeTrack"></div>
-            </div>
-          </div>
-
-          <div class="queue-stage">
-            <div class="stage-header">
-              <span class="stage-title">بعد العملية (After) — العنصر المتغيّر يتوهج بالأبيض</span>
-            </div>
-            <div class="flow-labels" id="flowAfter"></div>
-            <div class="queue-scroll">
-              <div class="queue-track" id="afterTrack"></div>
-            </div>
-          </div>
-        </section>
+          <pre class="code-box" id="codeBlock"></pre>
+        </div>
       </div>
+    </section>
 
-      <div>
-        <section class="card">
-          <div class="card-head">
-            <h2>كود بايثون (Python Code)</h2>
-            <span class="badge" id="activeBadge">enqueue.py</span>
-          </div>
-          <div class="code-wrap">
-            <div class="code-topbar">
-              <div class="code-dots">
-                <span class="dot-1"></span>
-                <span class="dot-2"></span>
-                <span class="dot-3"></span>
-              </div>
-              <span class="code-file" id="codeFileLabel">enqueue.py</span>
+    <div class="main-grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>الطابور (قبل العملية / بعد العملية)</h2>
+          <div class="queue-toolbar">
+            <div class="max-wrap">
+              <label for="maxSizeInput">Max:</label>
+              <input type="number" id="maxSizeInput" class="max-input" min="1" max="12" value="7" />
             </div>
-            <pre class="code-box" id="codeBlock"></pre>
+            <button type="button" id="flipDirBtn" class="secondary-btn" style="padding:5px 12px; font-size:0.78rem;">عكس الاتجاه</button>
           </div>
-        </section>
+        </div>
 
-        <section class="card">
-          <div class="card-head">
-            <h2>سجل المخرجات (Output)</h2>
-            <button type="button" id="clearLogBtn" class="secondary-btn" style="padding:4px 12px; font-size:0.78rem;">مسح السجل</button>
-          </div>
-          <div class="output-log" id="outputLog"></div>
-        </section>
-      </div>
+        <div class="stats-row">
+          <div class="stat-pill"><span>Size / Max</span><strong id="sizeDisplay">3 / 7</strong></div>
+          <div class="stat-pill"><span>Front (الأمام)</span><strong id="frontDisplay">10</strong></div>
+          <div class="stat-pill"><span>Rear (الخلف)</span><strong id="rearDisplay">40</strong></div>
+        </div>
+
+        <div class="last-op-banner" id="lastOpBanner">
+          الحالة الابتدائية جاهزة — اختاري أداة واضغطي Run للتنفيذ.
+        </div>
+
+        <div class="queue-stage">
+          <div class="stage-header"><span class="stage-title">قبل العملية (Before)</span></div>
+          <div class="flow-labels" id="flowBefore"></div>
+          <div class="queue-scroll"><div class="queue-track" id="beforeTrack"></div></div>
+        </div>
+
+        <div class="queue-stage">
+          <div class="stage-header"><span class="stage-title">بعد العملية (After)</span></div>
+          <div class="flow-labels" id="flowAfter"></div>
+          <div class="queue-scroll"><div class="queue-track" id="afterTrack"></div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>سجل المخرجات (Output)</h2>
+          <button type="button" id="clearLogBtn" class="secondary-btn" style="padding:4px 12px; font-size:0.78rem;">مسح السجل</button>
+        </div>
+        <div class="output-log" id="outputLog"></div>
+      </section>
     </div>
-
-    <div class="footer-note">يعمل مباشرة في المتصفح بدون إنترنت (HTML / CSS / JavaScript) — جاهز للعرض العملي أو الرفع على GitHub Pages</div>
   </div>
 
   <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
-      <h3 id="modalTitle">تعديل أسماء الطالبات الثلاث</h3>
-      <p>التعديلات تُحفظ تلقائياً في المتصفح، ويمكنك تعديلها بأي وقت بعد استلام تقسيم التقرير.</p>
+      <h3 id="modalTitle">تعديل أسماء الطالبات وتوزيع الأدوات</h3>
+      <p>التعديل من هنا يُحفظ في متصفحك الحالي فقط؛ لتثبيته لجميع من يفتح الرابط عدّل مصفوفة <strong>DEFAULT_STUDENTS</strong> داخل GitHub.</p>
       <div id="editFields"></div>
+      <div class="modal-err" id="modalErr"></div>
       <div class="modal-actions">
-        <button type="button" id="saveNamesBtn" class="run-btn" style="padding:9px 16px; font-size:0.92rem;">حفظ الأسماء</button>
+        <button type="button" id="saveNamesBtn" class="run-btn" style="padding:9px 16px; font-size:0.92rem;">حفظ التعديلات</button>
         <button type="button" id="resetNamesBtn" class="secondary-btn">الافتراضي</button>
         <button type="button" id="cancelNamesBtn" class="secondary-btn">إلغاء</button>
       </div>
@@ -1002,68 +810,296 @@
   </div>
 
   <script>
+    // =========================================================
+    // محرك الأصوات اللطيفة (Web Audio API — يعمل أوفلاين بدون ملفات خارجية)
+    // =========================================================
+    const SOUND_KEY = 'queue_seminar_sound_v1';
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    try {
+      if (localStorage.getItem(SOUND_KEY) === 'off') soundEnabled = false;
+    } catch (e) {}
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, startOffset, duration, type = 'sine', volume = 0.08, endFreq = null) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime + startOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(endFreq, 20), now + duration);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + Math.min(0.02, duration * 0.25));
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function playSfx(name) {
+      if (!soundEnabled) return;
+      if (name === 'student') {
+        playTone(659.25, 0, 0.11, 'sine', 0.06);
+        playTone(880, 0.06, 0.16, 'sine', 0.055);
+      } else if (name === 'open') {
+        playTone(460, 0, 0.09, 'sine', 0.055, 740);
+      } else if (name === 'close') {
+        playTone(620, 0, 0.08, 'sine', 0.045, 380);
+      } else if (name === 'enqueue') {
+        playTone(523.25, 0, 0.12, 'triangle', 0.065);
+        playTone(659.25, 0.065, 0.12, 'triangle', 0.065);
+        playTone(783.99, 0.13, 0.22, 'sine', 0.07);
+      } else if (name === 'dequeue') {
+        playTone(783.99, 0, 0.11, 'triangle', 0.06);
+        playTone(659.25, 0.07, 0.11, 'triangle', 0.055);
+        playTone(523.25, 0.14, 0.22, 'sine', 0.06);
+      } else if (name === 'peek') {
+        playTone(880, 0, 0.18, 'sine', 0.06);
+        playTone(1174.66, 0.08, 0.24, 'sine', 0.045);
+      } else if (name === 'found') {
+        playTone(659.25, 0, 0.1, 'sine', 0.06);
+        playTone(830.61, 0.07, 0.1, 'sine', 0.06);
+        playTone(987.77, 0.14, 0.12, 'sine', 0.06);
+        playTone(1318.5, 0.21, 0.26, 'sine', 0.055);
+      } else if (name === 'full') {
+        playTone(587.33, 0, 0.14, 'triangle', 0.065);
+        playTone(587.33, 0.17, 0.18, 'triangle', 0.065);
+      } else if (name === 'clear') {
+        playTone(987.77, 0, 0.09, 'sine', 0.055);
+        playTone(830.61, 0.05, 0.09, 'sine', 0.05);
+        playTone(659.25, 0.10, 0.10, 'sine', 0.045);
+        playTone(493.88, 0.15, 0.12, 'sine', 0.04);
+        playTone(392.00, 0.20, 0.24, 'sine', 0.04);
+      } else if (name === 'error') {
+        playTone(330, 0, 0.12, 'triangle', 0.065, 290);
+        playTone(261.63, 0.13, 0.18, 'triangle', 0.06, 220);
+      } else if (name === 'reset') {
+        playTone(698.46, 0, 0.11, 'sine', 0.055);
+        playTone(1046.5, 0.06, 0.22, 'sine', 0.05);
+      } else if (name === 'save') {
+        playTone(523.25, 0, 0.1, 'sine', 0.06);
+        playTone(783.99, 0.08, 0.2, 'sine', 0.06);
+      }
+    }
+
+    // =========================================================
+    // 3 شخصيات لطيفة ومختلفة بصيغة SVG مدمجة
+    // =========================================================
+    const AVATAR_SVGS = [
+      // 1) رحمة خالد: شعر مموج وفيونكة وردية
+      `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <clipPath id="avClip0"><circle cx="60" cy="60" r="54"/></clipPath>
+          <linearGradient id="avBg0" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffe4f1"/>
+            <stop offset="100%" stop-color="#fbcfe8"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="url(#avBg0)" stroke="#ffffff" stroke-width="4"/>
+        <g clip-path="url(#avClip0)">
+          <circle cx="24" cy="30" r="2.6" fill="#ffffff" opacity="0.9"/>
+          <circle cx="96" cy="52" r="2.2" fill="#ffffff" opacity="0.85"/>
+          <path d="M97 25 L98.5 29 L102.5 30.5 L98.5 32 L97 36 L95.5 32 L91.5 30.5 L95.5 29 Z" fill="#ffffff" opacity="0.9"/>
+          <path d="M29 66 C26 42, 40 24, 60 24 C80 24, 94 42, 91 66 L94 94 C94 98, 26 98, 26 94 Z" fill="#59353c"/>
+          <path d="M23 116 C25 91, 41 84, 60 84 C79 84, 95 91, 97 116 Z" fill="#f472b6"/>
+          <path d="M44 86 Q52 96 60 89 Q68 96 76 86 Q68 83 60 85 Q52 83 44 86 Z" fill="#ffffff"/>
+          <rect x="54" y="76" width="12" height="12" rx="5" fill="#f6cdb8"/>
+          <circle cx="36" cy="62" r="5" fill="#fde2d2"/>
+          <circle cx="84" cy="62" r="5" fill="#fde2d2"/>
+          <ellipse cx="60" cy="61" rx="24" ry="22" fill="#fde2d2"/>
+          <path d="M35 58 C35 38, 46 30, 60 30 C74 30, 85 38, 85 58 C78 49, 71 45, 65 49 C62 44, 58 44, 54 50 C47 45, 41 49, 35 58 Z" fill="#59353c"/>
+          <path d="M44 37 Q54 32 64 34" stroke="#855660" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.65"/>
+          <g transform="translate(80,33) rotate(22)">
+            <path d="M-2 3 L-7 13 L-1 10 Z M2 3 L7 13 L1 10 Z" fill="#ec4899"/>
+            <ellipse cx="-9" cy="0" rx="8.5" ry="5.5" fill="#f472b6" stroke="#db2777" stroke-width="1.2"/>
+            <ellipse cx="9" cy="0" rx="8.5" ry="5.5" fill="#f472b6" stroke="#db2777" stroke-width="1.2"/>
+            <circle cx="0" cy="0" r="4" fill="#fbcfe8" stroke="#db2777" stroke-width="1.2"/>
+          </g>
+          <path d="M45 58 L42.5 55.8 M75 58 L77.5 55.8" stroke="#462038" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="50" cy="62" r="4.1" fill="#462038"/>
+          <circle cx="70" cy="62" r="4.1" fill="#462038"/>
+          <circle cx="48.5" cy="60.4" r="1.5" fill="#ffffff"/>
+          <circle cx="51.4" cy="63.4" r="0.8" fill="#ffffff"/>
+          <circle cx="68.5" cy="60.4" r="1.5" fill="#ffffff"/>
+          <circle cx="71.4" cy="63.4" r="0.8" fill="#ffffff"/>
+          <ellipse cx="42.5" cy="68.5" rx="4.6" ry="2.6" fill="#f9a8d4" opacity="0.82"/>
+          <ellipse cx="77.5" cy="68.5" rx="4.6" ry="2.6" fill="#f9a8d4" opacity="0.82"/>
+          <path d="M55 71 Q60 76 65 71" stroke="#c04775" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>`,
+
+      // 2) ديمة ساهر: شعر قصير ونظارة دائرية ووردة لافندر
+      `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <clipPath id="avClip1"><circle cx="60" cy="60" r="54"/></clipPath>
+          <linearGradient id="avBg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f3e8ff"/>
+            <stop offset="100%" stop-color="#e2d1ff"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="url(#avBg1)" stroke="#ffffff" stroke-width="4"/>
+        <g clip-path="url(#avClip1)">
+          <path d="M23 24 L24.5 28 L28.5 29.5 L24.5 31 L23 35 L21.5 31 L17.5 29.5 L21.5 28 Z" fill="#ffffff" opacity="0.92"/>
+          <circle cx="95" cy="34" r="2.6" fill="#ffffff" opacity="0.88"/>
+          <circle cx="24" cy="60" r="2.1" fill="#ffffff" opacity="0.8"/>
+          <path d="M29 63 C28 38, 41 25, 60 25 C79 25, 92 38, 91 63 C91 75, 86 83, 78 83 L42 83 C34 83, 29 75, 29 63 Z" fill="#462e4d"/>
+          <path d="M23 116 C25 91, 41 84, 60 84 C79 84, 95 91, 97 116 Z" fill="#c084fc"/>
+          <path d="M46 85 L60 95 L74 85 L68 83 L60 88 L52 83 Z" fill="#ffffff"/>
+          <circle cx="60" cy="91.5" r="3" fill="#ec4899"/>
+          <rect x="54" y="76" width="12" height="12" rx="5" fill="#f5ccb7"/>
+          <circle cx="36.5" cy="62" r="4.8" fill="#fde2d2"/>
+          <circle cx="83.5" cy="62" r="4.8" fill="#fde2d2"/>
+          <ellipse cx="60" cy="61" rx="23.5" ry="21.5" fill="#fde2d2"/>
+          <path d="M35 55 C35 37, 46 29, 60 29 C74 29, 85 37, 85 55 C76 48, 67 47, 60 47 C53 47, 44 48, 35 55 Z" fill="#462e4d"/>
+          <path d="M46 36 Q60 32 74 36" stroke="#745180" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.65"/>
+          <g transform="translate(39,41)">
+            <circle cx="0" cy="-5.2" r="3.6" fill="#ffffff"/>
+            <circle cx="5" cy="-1.6" r="3.6" fill="#ffffff"/>
+            <circle cx="3.1" cy="4.2" r="3.6" fill="#ffffff"/>
+            <circle cx="-3.1" cy="4.2" r="3.6" fill="#ffffff"/>
+            <circle cx="-5" cy="-1.6" r="3.6" fill="#ffffff"/>
+            <circle cx="0" cy="0" r="3.2" fill="#facc15"/>
+          </g>
+          <circle cx="50" cy="62" r="3.8" fill="#3b1d45"/>
+          <circle cx="70" cy="62" r="3.8" fill="#3b1d45"/>
+          <circle cx="48.6" cy="60.6" r="1.4" fill="#ffffff"/>
+          <circle cx="51.2" cy="63.3" r="0.7" fill="#ffffff"/>
+          <circle cx="68.6" cy="60.6" r="1.4" fill="#ffffff"/>
+          <circle cx="71.2" cy="63.3" r="0.7" fill="#ffffff"/>
+          <path d="M36 60 L42.6 61 M77.4 61 L84 60" stroke="#db2777" stroke-width="1.6"/>
+          <circle cx="50" cy="62" r="7.5" fill="rgba(255,255,255,0.18)" stroke="#db2777" stroke-width="1.8"/>
+          <circle cx="70" cy="62" r="7.5" fill="rgba(255,255,255,0.18)" stroke="#db2777" stroke-width="1.8"/>
+          <path d="M57.5 61.5 Q60 60 62.5 61.5" stroke="#db2777" stroke-width="1.8" fill="none"/>
+          <ellipse cx="41.5" cy="70" rx="4.2" ry="2.3" fill="#f9a8d4" opacity="0.78"/>
+          <ellipse cx="78.5" cy="70" rx="4.2" ry="2.3" fill="#f9a8d4" opacity="0.78"/>
+          <path d="M55.5 72 Q60 76 64.5 72" stroke="#b9487a" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>`,
+
+      // 3) روح وسام: تسريحة كعكتين مع مشابك قلب لطيفة
+      `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <clipPath id="avClip2"><circle cx="60" cy="60" r="54"/></clipPath>
+          <linearGradient id="avBg2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffe9e3"/>
+            <stop offset="100%" stop-color="#ffd2e7"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="url(#avBg2)" stroke="#ffffff" stroke-width="4"/>
+        <g clip-path="url(#avClip2)">
+          <circle cx="98" cy="58" r="2.4" fill="#ffffff" opacity="0.9"/>
+          <path d="M22 62 C22 62 17 58 17 55.2 C17 53.3 19.3 52.5 21 54 L22 55.2 L23 54 C24.7 52.5 27 53.3 27 55.2 C27 58 22 62 22 62 Z" fill="#ffffff" opacity="0.88"/>
+          <circle cx="33" cy="36" r="13" fill="#52323a"/>
+          <circle cx="87" cy="36" r="13" fill="#52323a"/>
+          <path d="M27 32 Q31 27 37 29" stroke="#7d535d" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+          <path d="M81 30 Q87 27 92 32" stroke="#7d535d" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+          <ellipse cx="41" cy="43" rx="6.2" ry="3.5" transform="rotate(-40 41 43)" fill="#fb7185"/>
+          <ellipse cx="79" cy="43" rx="6.2" ry="3.5" transform="rotate(40 79 43)" fill="#fb7185"/>
+          <path d="M31 61 C31 39, 43 27, 60 27 C77 27, 89 39, 89 61 C89 72, 82 81, 60 81 C38 81, 31 72, 31 61 Z" fill="#52323a"/>
+          <path d="M23 116 C25 91, 41 84, 60 84 C79 84, 95 91, 97 116 Z" fill="#fb7185"/>
+          <path d="M46 86 Q60 98 74 86" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M60 96 C60 96 55.2 92.2 55.2 89.8 C55.2 88 57.3 87.2 58.9 88.6 L60 89.7 L61.1 88.6 C62.7 87.2 64.8 88 64.8 89.8 C64.8 92.2 60 96 60 96 Z" fill="#fef08a"/>
+          <rect x="54" y="76" width="12" height="12" rx="5" fill="#f5ccb7"/>
+          <circle cx="36" cy="62" r="4.9" fill="#fde2d2"/>
+          <circle cx="84" cy="62" r="4.9" fill="#fde2d2"/>
+          <ellipse cx="60" cy="61" rx="23.5" ry="21.5" fill="#fde2d2"/>
+          <path d="M35 58 C35 39, 46 31, 60 31 C74 31, 85 39, 85 58 C78 49, 70 43, 60 40 C50 43, 42 49, 35 58 Z" fill="#52323a"/>
+          <path d="M76 50 C76 50 71 46.2 71 43.8 C71 42 73 41.2 74.7 42.6 L76 43.9 L77.3 42.6 C79 41.2 81 42 81 43.8 C81 46.2 76 50 76 50 Z" fill="#f472b6" stroke="#ffffff" stroke-width="1"/>
+          <path d="M45 58 L42.5 55.8 M75 58 L77.5 55.8" stroke="#462038" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="50" cy="62" r="4" fill="#462038"/>
+          <circle cx="70" cy="62" r="4" fill="#462038"/>
+          <circle cx="48.5" cy="60.4" r="1.5" fill="#ffffff"/>
+          <circle cx="51.3" cy="63.3" r="0.8" fill="#ffffff"/>
+          <circle cx="68.5" cy="60.4" r="1.5" fill="#ffffff"/>
+          <circle cx="71.3" cy="63.3" r="0.8" fill="#ffffff"/>
+          <ellipse cx="42" cy="68.5" rx="4.7" ry="2.7" fill="#fda4af" opacity="0.82"/>
+          <ellipse cx="78" cy="68.5" rx="4.7" ry="2.7" fill="#fda4af" opacity="0.82"/>
+          <path d="M54 70.5 Q60 77 66 70.5 Z" fill="#fecdd3" stroke="#be123c" stroke-width="1.6" stroke-linejoin="round"/>
+        </g>
+      </svg>`
+    ];
+
     const OPERATIONS = {
       enqueue: {
+        short: 'Enqueue',
         label: 'Enqueue (إضافة)',
         title: 'إضافة عنصر إلى الطابور (Enqueue)',
         file: 'enqueue.py',
         complexity: 'Time: O(1)',
-        needsInput: true,
+        inputMode: 'text',
         inputLabel: 'أدخلي رقماً أو قيمة لإضافتها إلى نهاية الطابور (Rear):',
         placeholder: 'مثال: 55',
-        desc: 'تُضيف عنصراً جديداً إلى مؤخرة الطابور (Rear) تطبيقاً لمبدأ FIFO. يتوهج العنصر المضاف بالأبيض في صف "بعد" لتوضيح موقعه الجديد.',
+        desc: 'تُضيف عنصراً جديداً إلى مؤخرة الطابور (Rear) تطبيقاً لمبدأ FIFO وتُظهر موقعه الجديد في صف "بعد".',
         code: `# إضافة عنصر في نهاية الطابور (Rear)
 def enqueue(queue, item, max_size):
     if len(queue) >= max_size:
         return "Queue Overflow! الطابور ممتلئ"
     queue.append(item)
-    return f"Enqueued: {item}"
-
-# تنفيذ:
-# enqueue(queue, value, max_size)`
+    return f"Enqueued: {item}"`
       },
       isfull: {
+        short: 'isFull',
         label: 'isFull (فحص الامتلاء)',
         title: 'فحص امتلاء الطابور (isFull)',
         file: 'is_full.py',
         complexity: 'Time: O(1)',
-        needsInput: false,
-        inputLabel: 'لا تحتاج إدخال قيمة — اضغطي Run لفحص الامتلاء:',
-        placeholder: 'لا يحتاج إدخال قيمة',
+        inputMode: 'max',
+        inputLabel: 'لا تحتاج لإدخال عنصر جديد — تقارن حجم الطابور الحالي مع السعة القصوى (Max Size) أدناه (غيّريها للتجربة):',
+        placeholder: 'مثال: 3 لتجربة الامتلاء',
         desc: 'تتحقق مما إذا وصل عدد العناصر إلى السعة القصوى (Max Size) لتفادي حدوث Queue Overflow قبل الإضافة.',
         code: `# فحص هل الطابور ممتلئ أم لا
+# تقارن حجم الطابور مع السعة القصوى (max_size)
 def is_full(queue, max_size):
     if len(queue) >= max_size:
         return True   # ممتلئ (Overflow)
     return False      # متاح للإضافة`
       },
       dequeue: {
+        short: 'Dequeue',
         label: 'Dequeue (حذف)',
         title: 'حذف أول عنصر (Dequeue)',
         file: 'dequeue.py',
         complexity: 'List: O(n) | Deque: O(1)',
-        needsInput: false,
+        inputMode: 'none',
         inputLabel: 'لا تحتاج إدخال قيمة — تحذف العنصر الموجود في Front تلقائياً:',
         placeholder: 'اضغطي Run لحذف أول عنصر',
-        desc: 'تحذف أول عنصر دخل للطابور (Front). يتوهج العنصر المحذوف في صف "قبل"، بينما يتوهج العنصر الذي تقدم ليصبح Front جديد في صف "بعد".',
+        desc: 'تحذف أول عنصر دخل للطابور (Front)، وتُظهر العنصر المحذوف في صف "قبل" والعنصر الذي أصبح Front جديداً في صف "بعد".',
         code: `# حذف أول عنصر من مقدمة الطابور (Front)
 def dequeue(queue):
     if len(queue) == 0:
         return "Queue Underflow! الطابور فارغ"
     removed = queue.pop(0)
-    return f"Dequeued: {removed}"
-
-# باستخدام collections.deque تصبح popleft() بزمن O(1)`
+    return f"Dequeued: {removed}"`
       },
       peek: {
+        short: 'Peek',
         label: 'Peek / Front (معاينة)',
         title: 'معاينة العنصر الأول (Peek / Front)',
         file: 'peek.py',
         complexity: 'Time: O(1)',
-        needsInput: false,
+        inputMode: 'none',
         inputLabel: 'لا تحتاج إدخال قيمة — تعرض العنصر الأول دون حذفه:',
         placeholder: 'اضغطي Run لمعاينة Front',
-        desc: 'تُظهر قيمة العنصر الموجود في بداية الطابور (Front) دون حذفه منه. يتوهج العنصر الأول بالأبيض لتوضيح المعاينة.',
+        desc: 'تُظهر قيمة العنصر الموجود في بداية الطابور (Front) دون حذفه منه.',
         code: `# عرض العنصر الأول دون حذفه
 def peek(queue):
     if len(queue) == 0:
@@ -1071,14 +1107,15 @@ def peek(queue):
     return f"Front Element: {queue[0]}"`
       },
       search: {
+        short: 'Search',
         label: 'Search / Index (بحث)',
         title: 'البحث عن موقع عنصر (Search / Index)',
         file: 'search.py',
         complexity: 'Time: O(n)',
-        needsInput: true,
+        inputMode: 'text',
         inputLabel: 'أدخلي القيمة المطلوب البحث عن موقعها داخل الطابور:',
         placeholder: 'مثال: 25',
-        desc: 'تبحث دالة index() عن العنصر وتُعيد موقعه بدءاً من الصفر (0 عند Front). إذا وُجد العنصر يتوهج مربعه بالأبيض.',
+        desc: 'تبحث دالة index() عن العنصر وتُعيد موقعه بدءاً من الصفر (0 عند Front).',
         code: `# البحث عن موقع عنصر داخل الطابور
 def find_item(queue, target):
     if target in queue:
@@ -1087,13 +1124,14 @@ def find_item(queue, target):
     return f"{target} غير موجود في الطابور"`
       },
       status: {
+        short: 'Size & isEmpty',
         label: 'Size & isEmpty (الحالة)',
         title: 'فحص الحجم والفراغ (Size & isEmpty)',
         file: 'status.py',
         complexity: 'Time: O(1)',
-        needsInput: false,
-        inputLabel: 'اضغطي Run لمعرفة عدد العناصر وحالة الفراغ:',
-        placeholder: 'لا يحتاج إدخال قيمة',
+        inputMode: 'none',
+        inputLabel: 'لا تحتاج إدخال قيمة — اضغطي Run لحساب الحجم وفحص الفراغ:',
+        placeholder: 'اضغطي Run لفحص الحالة',
         desc: 'تحسب عدد العناصر الموجودة حالياً داخل الطابور (Size) وتتحقق إن كان الطابور فارغاً (isEmpty) قبل تنفيذ الحذف.',
         code: `# فحص عدد العناصر وهل الطابور فارغ
 def queue_status(queue):
@@ -1102,13 +1140,14 @@ def queue_status(queue):
     return size, is_empty`
       },
       clear: {
+        short: 'Clear',
         label: 'Clear (تفريغ)',
         title: 'تفريغ الطابور بالكامل (Clear)',
         file: 'clear.py',
         complexity: 'Time: O(n)',
-        needsInput: false,
-        inputLabel: 'اضغطي Run لحذف جميع العناصر دفعة واحدة:',
-        placeholder: 'لا يحتاج إدخال قيمة',
+        inputMode: 'none',
+        inputLabel: 'لا تحتاج إدخال قيمة — اضغطي Run لحذف جميع العناصر:',
+        placeholder: 'اضغطي Run لتفريغ الطابور',
         desc: 'تُفرّغ دالة clear() جميع العناصر من الطابور ليصبح فارغاً وجاهزاً لإدخالات جديدة.',
         code: `# تفريغ الطابور بالكامل
 def clear_queue(queue):
@@ -1117,16 +1156,19 @@ def clear_queue(queue):
       }
     };
 
+    const ALL_OP_KEYS = Object.keys(OPERATIONS);
+
+    // عدّل العنوان فوق الاسم (tag) واسم الطالبة (name) ودورها (role) هنا لتثبيتها لكل من يفتح الرابط
     const DEFAULT_STUDENTS = [
-      { name: 'الطالبة 1', role: 'الإضافة وفحص الامتلاء (Enqueue / isFull)', ops: ['enqueue', 'isfull'] },
-      { name: 'الطالبة 2', role: 'الحذف والمعاينة (Dequeue / Peek)', ops: ['dequeue', 'peek'] },
-      { name: 'الطالبة 3', role: 'البحث والحالة والتفريغ (Search / Clear)', ops: ['search', 'status', 'clear'] }
+      { tag: 'الطالبة', name: 'رحمة خالد', role: 'الإضافة وفحص الامتلاء (Enqueue / isFull)', ops: ['enqueue', 'isfull'] },
+      { tag: 'الطالبة', name: 'ديمة ساهر', role: 'الحذف والمعاينة (Dequeue / Peek)', ops: ['dequeue', 'peek'] },
+      { tag: 'الطالبة', name: 'روح وسام', role: 'البحث والحالة والتفريغ (Search / Clear)', ops: ['search', 'status', 'clear'] }
     ];
 
-    const STORAGE_KEY = 'queue_seminar_3students_v1';
+    const STORAGE_KEY = 'queue_seminar_3students_v5';
 
     function cloneDefaults() {
-      return DEFAULT_STUDENTS.map((s) => ({ name: s.name, role: s.role, ops: s.ops.slice() }));
+      return DEFAULT_STUDENTS.map((s) => ({ tag: s.tag, name: s.name, role: s.role, ops: s.ops.slice() }));
     }
 
     function loadStudents() {
@@ -1135,35 +1177,43 @@ def clear_queue(queue):
         if (!raw) return cloneDefaults();
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed) || parsed.length !== 3) return cloneDefaults();
-        return DEFAULT_STUDENTS.map((def, i) => ({
-          name: (parsed[i] && typeof parsed[i].name === 'string' && parsed[i].name.trim()) ? parsed[i].name.trim() : def.name,
-          role: (parsed[i] && typeof parsed[i].role === 'string' && parsed[i].role.trim()) ? parsed[i].role.trim() : def.role,
-          ops: def.ops.slice()
-        }));
+        return DEFAULT_STUDENTS.map((def, i) => {
+          const item = parsed[i];
+          const validOps = (item && Array.isArray(item.ops))
+            ? item.ops.filter((k) => Object.prototype.hasOwnProperty.call(OPERATIONS, k))
+            : [];
+          return {
+            tag: (item && typeof item.tag === 'string' && item.tag.trim()) ? item.tag.trim() : def.tag,
+            name: (item && typeof item.name === 'string' && item.name.trim()) ? item.name.trim() : def.name,
+            role: (item && typeof item.role === 'string' && item.role.trim()) ? item.role.trim() : def.role,
+            ops: validOps.length ? validOps : def.ops.slice()
+          };
+        });
       } catch (e) {
         return cloneDefaults();
       }
     }
 
     function saveStudents(list) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch (e) {
-        // المتصفح قد يمنع التخزين في بعض أوضاع التصفح المحلي
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
     }
 
     let students = loadStudents();
     let activeStudentIdx = 0;
-    let activeOpKey = students[0].ops[0];
+    let activeOpKey = null;
     let isReversed = false;
 
     let beforeQueue = ['10', '25', '40'];
     let afterQueue = ['10', '25', '40'];
     let visualEffect = { beforeGlow: {}, afterGlow: {}, afterSoft: {} };
 
+    const soundToggleBtnEl = document.getElementById('soundToggleBtn');
     const studentTabsEl = document.getElementById('studentTabs');
-    const subOpsBarEl = document.getElementById('subOpsBar');
+    const toolsTitleEl = document.getElementById('toolsTitle');
+    const toolsCountBadgeEl = document.getElementById('toolsCountBadge');
+    const toolsRowEl = document.getElementById('toolsRow');
+    const toolPlaceholderEl = document.getElementById('toolPlaceholder');
+    const activeToolPanelEl = document.getElementById('activeToolPanel');
     const activeTitleEl = document.getElementById('activeTitle');
     const complexityBadgeEl = document.getElementById('complexityBadge');
     const activeDescEl = document.getElementById('activeDesc');
@@ -1171,6 +1221,8 @@ def clear_queue(queue):
     const valueInputEl = document.getElementById('valueInput');
     const runBtnEl = document.getElementById('runBtn');
     const resetBtnEl = document.getElementById('resetBtn');
+    const codeFileLabelEl = document.getElementById('codeFileLabel');
+    const codeBlockEl = document.getElementById('codeBlock');
     const maxSizeInputEl = document.getElementById('maxSizeInput');
     const flipDirBtnEl = document.getElementById('flipDirBtn');
     const sizeDisplayEl = document.getElementById('sizeDisplay');
@@ -1181,18 +1233,30 @@ def clear_queue(queue):
     const flowAfterEl = document.getElementById('flowAfter');
     const beforeTrackEl = document.getElementById('beforeTrack');
     const afterTrackEl = document.getElementById('afterTrack');
-    const activeBadgeEl = document.getElementById('activeBadge');
-    const codeFileLabelEl = document.getElementById('codeFileLabel');
-    const codeBlockEl = document.getElementById('codeBlock');
     const outputLogEl = document.getElementById('outputLog');
     const clearLogBtnEl = document.getElementById('clearLogBtn');
-
     const editModalEl = document.getElementById('editModal');
     const openEditBtnEl = document.getElementById('openEditBtn');
     const editFieldsEl = document.getElementById('editFields');
+    const modalErrEl = document.getElementById('modalErr');
     const saveNamesBtnEl = document.getElementById('saveNamesBtn');
     const resetNamesBtnEl = document.getElementById('resetNamesBtn');
     const cancelNamesBtnEl = document.getElementById('cancelNamesBtn');
+
+    function renderSoundButton() {
+      soundToggleBtnEl.classList.toggle('is-muted', !soundEnabled);
+      soundToggleBtnEl.setAttribute('aria-pressed', String(soundEnabled));
+      soundToggleBtnEl.innerHTML = soundEnabled
+        ? '&#128266; الصوت: شغّال'
+        : '&#128263; الصوت: مكتوم';
+    }
+
+    soundToggleBtnEl.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      try { localStorage.setItem(SOUND_KEY, soundEnabled ? 'on' : 'off'); } catch (e) {}
+      renderSoundButton();
+      if (soundEnabled) playSfx('peek');
+    });
 
     function escapeHtml(text) {
       return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1203,7 +1267,6 @@ def clear_queue(queue):
       let result = '';
       let lastIndex = 0;
       let match;
-
       while ((match = tokenRegex.exec(code)) !== null) {
         result += escapeHtml(code.slice(lastIndex, match.index));
         const tok = match[0];
@@ -1213,39 +1276,28 @@ def clear_queue(queue):
         else if (/^(def|if|else|elif|return|in|and|or|not|True|False)$/.test(tok)) cls = 'tok-kw';
         else if (/^(len|print|append|pop|index|clear)$/.test(tok)) cls = 'tok-fn';
         else if (/^\d+$/.test(tok)) cls = 'tok-num';
-
         result += cls ? `<span class="${cls}">${escapeHtml(tok)}</span>` : escapeHtml(tok);
         lastIndex = tokenRegex.lastIndex;
       }
-
       result += escapeHtml(code.slice(lastIndex));
       return result;
     }
 
     function getMaxSize() {
       const val = parseInt(maxSizeInputEl.value, 10);
-      if (Number.isNaN(val) || val < 1) {
-        maxSizeInputEl.value = 1;
-        return 1;
-      }
-      if (val > 12) {
-        maxSizeInputEl.value = 12;
-        return 12;
-      }
+      if (Number.isNaN(val) || val < 1) { maxSizeInputEl.value = 1; return 1; }
+      if (val > 12) { maxSizeInputEl.value = 12; return 12; }
       return val;
     }
 
     function logOutput(message, type = 'info') {
       const item = document.createElement('div');
       item.className = `log-item ${type}`;
-
       const msgSpan = document.createElement('span');
       msgSpan.textContent = message;
-
       const timeSpan = document.createElement('span');
       timeSpan.className = 'log-time';
       timeSpan.textContent = new Date().toLocaleTimeString('en-GB', { hour12: false });
-
       item.appendChild(msgSpan);
       item.appendChild(timeSpan);
       outputLogEl.prepend(item);
@@ -1258,60 +1310,115 @@ def clear_queue(queue):
         btn.type = 'button';
         btn.className = 'student-btn' + (idx === activeStudentIdx ? ' active' : '');
 
+        const avatarWrap = document.createElement('div');
+        avatarWrap.className = 'st-avatar';
+        avatarWrap.innerHTML = AVATAR_SVGS[idx % AVATAR_SVGS.length];
+
         const num = document.createElement('span');
         num.className = 'st-num';
-        num.textContent = `القسم ${idx + 1}`;
-
+        num.textContent = st.tag;
         const name = document.createElement('span');
         name.className = 'st-name';
         name.textContent = st.name;
-
         const role = document.createElement('span');
         role.className = 'st-role';
         role.textContent = st.role;
 
+        btn.appendChild(avatarWrap);
         btn.appendChild(num);
         btn.appendChild(name);
         btn.appendChild(role);
 
         btn.addEventListener('click', () => {
+          playSfx('student');
           activeStudentIdx = idx;
-          activeOpKey = st.ops[0];
+          activeOpKey = null;
           renderStudentTabs();
-          renderActiveSection();
+          renderToolsArea();
         });
 
         studentTabsEl.appendChild(btn);
       });
     }
 
-    function renderActiveSection() {
+    function renderToolsArea() {
       const st = students[activeStudentIdx];
-      const op = OPERATIONS[activeOpKey];
+      toolsTitleEl.textContent = `2) أدوات ${st.name}`;
+      const count = st.ops.length;
+      toolsCountBadgeEl.textContent = count === 1 ? 'أداة واحدة' : count === 2 ? 'أداتان' : `${count} أدوات`;
 
-      subOpsBarEl.innerHTML = '';
+      toolsRowEl.innerHTML = '';
       st.ops.forEach((key) => {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'op-chip' + (key === activeOpKey ? ' active' : '');
-        chip.textContent = OPERATIONS[key].label;
-        chip.addEventListener('click', () => {
-          activeOpKey = key;
-          renderActiveSection();
+        const op = OPERATIONS[key];
+        const isActive = key === activeOpKey;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-btn' + (isActive ? ' active' : '');
+
+        const textWrap = document.createElement('span');
+        const nameEl = document.createElement('span');
+        nameEl.className = 'tool-btn-name';
+        nameEl.textContent = op.label;
+        const hintEl = document.createElement('span');
+        hintEl.className = 'tool-btn-hint';
+        hintEl.textContent = isActive ? 'اضغطي لإخفاء الكود' : 'اضغطي لإظهار الكود والتنفيذ';
+        textWrap.appendChild(nameEl);
+        textWrap.appendChild(hintEl);
+
+        const arrow = document.createElement('span');
+        arrow.className = 'tool-arrow';
+        arrow.textContent = '\u25BE';
+
+        btn.appendChild(textWrap);
+        btn.appendChild(arrow);
+
+        btn.addEventListener('click', () => {
+          const isClosing = activeOpKey === key;
+          playSfx(isClosing ? 'close' : 'open');
+          activeOpKey = isClosing ? null : key;
+          renderToolsArea();
         });
-        subOpsBarEl.appendChild(chip);
+
+        toolsRowEl.appendChild(btn);
       });
+
+      if (!activeOpKey || !st.ops.includes(activeOpKey)) {
+        toolPlaceholderEl.style.display = 'block';
+        activeToolPanelEl.classList.remove('open');
+        return;
+      }
+
+      const op = OPERATIONS[activeOpKey];
+      toolPlaceholderEl.style.display = 'none';
+      activeToolPanelEl.classList.add('open');
 
       activeTitleEl.textContent = `${st.name} — ${op.title}`;
       complexityBadgeEl.textContent = op.complexity;
       activeDescEl.textContent = op.desc;
       inputHintEl.textContent = op.inputLabel;
       valueInputEl.placeholder = op.placeholder;
-      valueInputEl.disabled = !op.needsInput;
-      if (!op.needsInput) valueInputEl.value = '';
-      else valueInputEl.focus();
 
-      activeBadgeEl.textContent = op.file;
+      if (op.inputMode === 'max') {
+        valueInputEl.type = 'number';
+        valueInputEl.min = '1';
+        valueInputEl.max = '12';
+        valueInputEl.disabled = false;
+        valueInputEl.value = String(getMaxSize());
+      } else if (op.inputMode === 'text') {
+        valueInputEl.type = 'text';
+        valueInputEl.removeAttribute('min');
+        valueInputEl.removeAttribute('max');
+        valueInputEl.disabled = false;
+        valueInputEl.value = '';
+      } else {
+        valueInputEl.type = 'text';
+        valueInputEl.removeAttribute('min');
+        valueInputEl.removeAttribute('max');
+        valueInputEl.disabled = true;
+        valueInputEl.value = '';
+      }
+
       codeFileLabelEl.textContent = op.file;
       codeBlockEl.innerHTML = highlightPython(op.code);
     }
@@ -1320,15 +1427,13 @@ def clear_queue(queue):
       container.innerHTML = '';
       const leftSpan = document.createElement('span');
       const rightSpan = document.createElement('span');
-
       if (!isReversed) {
         leftSpan.textContent = '\u2190 Dequeue / Front (خروج)';
-        rightSpan.textContent = '(دخول) Enqueue / Rear \u2190';
+        rightSpan.textContent = 'Enqueue / Rear (دخول) \u2190';
       } else {
-        leftSpan.textContent = '\u2192 Enqueue / Rear (دخول)';
-        rightSpan.textContent = '(خروج) Dequeue / Front \u2192';
+        leftSpan.textContent = 'Enqueue / Rear (دخول) \u2192';
+        rightSpan.textContent = 'Dequeue / Front (خروج) \u2192';
       }
-
       container.appendChild(leftSpan);
       container.appendChild(rightSpan);
     }
@@ -1336,7 +1441,6 @@ def clear_queue(queue):
     function renderTrack(container, arr, glowMap, softMap, emptyText) {
       container.classList.toggle('dir-rtl', isReversed);
       container.innerHTML = '';
-
       if (arr.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'empty-msg';
@@ -1344,16 +1448,13 @@ def clear_queue(queue):
         container.appendChild(empty);
         return;
       }
-
       arr.forEach((val, idx) => {
         const box = document.createElement('div');
         box.className = 'q-item';
-
         const isFront = idx === 0;
         const isRear = idx === arr.length - 1;
         if (isFront) box.classList.add('is-front');
         if (isRear) box.classList.add('is-rear');
-
         if (glowMap[idx]) box.classList.add('is-glow');
         else if (softMap && softMap[idx]) box.classList.add('is-glow-soft');
 
@@ -1380,11 +1481,9 @@ def clear_queue(queue):
 
         const valEl = document.createElement('span');
         valEl.textContent = val;
-
         const idxEl = document.createElement('span');
         idxEl.className = 'idx';
         idxEl.textContent = `[${idx}]`;
-
         box.appendChild(valEl);
         box.appendChild(idxEl);
 
@@ -1395,7 +1494,6 @@ def clear_queue(queue):
           ch.textContent = badgeLabel;
           box.appendChild(ch);
         }
-
         container.appendChild(box);
       });
     }
@@ -1405,15 +1503,19 @@ def clear_queue(queue):
       sizeDisplayEl.textContent = `${afterQueue.length} / ${maxSize}`;
       frontDisplayEl.textContent = afterQueue.length > 0 ? afterQueue[0] : 'None';
       rearDisplayEl.textContent = afterQueue.length > 0 ? afterQueue[afterQueue.length - 1] : 'None';
-
       renderFlowLabels(flowBeforeEl);
       renderFlowLabels(flowAfterEl);
-
       renderTrack(beforeTrackEl, beforeQueue, visualEffect.beforeGlow, {}, 'كان الطابور فارغاً قبل العملية []');
       renderTrack(afterTrackEl, afterQueue, visualEffect.afterGlow, visualEffect.afterSoft, 'الطابور فارغ حالياً []');
     }
 
     function runOperation() {
+      if (!activeOpKey) {
+        playSfx('error');
+        logOutput('اختاري أداة من أدوات الطالبة أولاً قبل الضغط على Run.', 'info');
+        return;
+      }
+
       const maxSize = getMaxSize();
       const inputVal = valueInputEl.value.trim();
       const snapshotBefore = afterQueue.slice();
@@ -1422,11 +1524,13 @@ def clear_queue(queue):
 
       if (activeOpKey === 'enqueue') {
         if (!inputVal) {
+          playSfx('error');
           logOutput('يرجى إدخال قيمة أو رقم في الحقل قبل الضغط على Run.', 'err');
           valueInputEl.focus();
           return;
         }
         if (nextQueue.length >= maxSize) {
+          playSfx('error');
           lastOpBannerEl.textContent = `Queue Overflow! لم يُضف العنصر "${inputVal}" لأن الطابور ممتلئ (${maxSize}).`;
           logOutput(`Queue Overflow! الطابور ممتلئ بالسعة القصوى (${maxSize}).`, 'err');
           return;
@@ -1435,17 +1539,33 @@ def clear_queue(queue):
         nextEffect.afterGlow[nextQueue.length - 1] = 'جديد';
         valueInputEl.value = '';
         valueInputEl.focus();
-        lastOpBannerEl.textContent = `آخر عملية: Enqueue(${inputVal}) — أُضيف في مؤخرة الطابور وتوهج بالأبيض عند [${nextQueue.length - 1}].`;
+        playSfx('enqueue');
+        lastOpBannerEl.textContent = `آخر عملية: Enqueue(${inputVal}) — أُضيف في مؤخرة الطابور عند [${nextQueue.length - 1}].`;
         logOutput(`Enqueue(${inputVal}) → أُضيف في Rear عند الموقع [${nextQueue.length - 1}].`, 'ok');
       } else if (activeOpKey === 'isfull') {
-        const full = nextQueue.length >= maxSize;
+        let targetMax = maxSize;
+        if (inputVal !== '') {
+          const parsedMax = parseInt(inputVal, 10);
+          if (Number.isNaN(parsedMax) || parsedMax < 1 || parsedMax > 12) {
+            playSfx('error');
+            logOutput('يرجى إدخال سعة قصوى (Max Size) صحيحة بين 1 و 12.', 'err');
+            valueInputEl.focus();
+            return;
+          }
+          targetMax = parsedMax;
+          maxSizeInputEl.value = targetMax;
+          valueInputEl.value = String(targetMax);
+        }
+        const full = nextQueue.length >= targetMax;
         if (full && nextQueue.length > 0) {
           nextQueue.forEach((_, i) => { nextEffect.afterGlow[i] = 'ممتلئ'; });
         }
-        lastOpBannerEl.textContent = `آخر عملية: isFull() → النتيجة ${full ? 'True (ممتلئ)' : 'False (يسمح بالإضافة)'}.`;
-        logOutput(`isFull() → ${full ? 'True (وصل للسعة القصوى)' : 'False (يوجد مجال للإضافة)'} [${nextQueue.length}/${maxSize}].`, 'info');
+        playSfx(full ? 'full' : 'peek');
+        lastOpBannerEl.textContent = `آخر عملية: isFull(queue, ${targetMax}) → ${full ? 'True (ممتلئ)' : 'False (متاح للإضافة)'}.`;
+        logOutput(`isFull(${targetMax}) → ${full ? 'True (ممتلئ / Overflow)' : 'False (يوجد مجال للإضافة)'} [${nextQueue.length}/${targetMax}].`, 'info');
       } else if (activeOpKey === 'dequeue') {
         if (nextQueue.length === 0) {
+          playSfx('error');
           lastOpBannerEl.textContent = 'Queue Underflow! لا يمكن الحذف لأن الطابور فارغ.';
           logOutput('Queue Underflow! الطابور فارغ ولا يوجد عنصر لحذفه.', 'err');
           return;
@@ -1454,34 +1574,38 @@ def clear_queue(queue):
         nextEffect.beforeGlow[0] = 'حُذف';
         if (nextQueue.length > 0) {
           nextEffect.afterGlow[0] = 'Front جديد';
-          for (let i = 1; i < nextQueue.length; i++) {
-            nextEffect.afterSoft[i] = 'تحرّك';
-          }
+          for (let i = 1; i < nextQueue.length; i++) nextEffect.afterSoft[i] = 'تحرّك';
         }
+        playSfx('dequeue');
         lastOpBannerEl.textContent = `آخر عملية: Dequeue() — حُذف "${removed}" من صف قبل وتقدّمت باقي العناصر.`;
         logOutput(`Dequeue() → تم حذف "${removed}" من مقدمة الطابور (Front).`, 'ok');
       } else if (activeOpKey === 'peek') {
         if (nextQueue.length === 0) {
+          playSfx('error');
           lastOpBannerEl.textContent = 'Peek() → الطابور فارغ ولا يوجد عنصر في Front.';
           logOutput('Peek() → الطابور فارغ، لا يوجد عنصر للمعاينة.', 'err');
           return;
         }
         nextEffect.afterGlow[0] = 'معاينة';
+        playSfx('peek');
         lastOpBannerEl.textContent = `آخر عملية: Peek() — العنصر الأول في المقدمة هو "${nextQueue[0]}" دون حذفه.`;
         logOutput(`Peek() → العنصر في Front هو "${nextQueue[0]}" (دون حذف).`, 'info');
       } else if (activeOpKey === 'search') {
         if (!inputVal) {
+          playSfx('error');
           logOutput('يرجى إدخال القيمة المراد البحث عنها في الحقل.', 'err');
           valueInputEl.focus();
           return;
         }
         const idx = nextQueue.indexOf(inputVal);
         if (idx === -1) {
+          playSfx('error');
           lastOpBannerEl.textContent = `Search("${inputVal}") — العنصر غير موجود داخل الطابور.`;
           logOutput(`index("${inputVal}") → العنصر غير موجود داخل الطابور.`, 'err');
         } else {
           nextEffect.afterGlow[idx] = 'وُجد هنا';
-          lastOpBannerEl.textContent = `آخر عملية: index("${inputVal}") — وُجد وتوهج بالأبيض عند الموقع [${idx}].`;
+          playSfx('found');
+          lastOpBannerEl.textContent = `آخر عملية: index("${inputVal}") — وُجد عند الموقع [${idx}].`;
           logOutput(`index("${inputVal}") → وُجد عند الموقع [${idx}] (الترتيب ${idx + 1} من Front).`, 'ok');
         }
       } else if (activeOpKey === 'status') {
@@ -1491,15 +1615,18 @@ def clear_queue(queue):
           nextEffect.afterGlow[0] = 'Front';
           if (nextQueue.length > 1) nextEffect.afterSoft[nextQueue.length - 1] = 'Rear';
         }
+        playSfx('peek');
         lastOpBannerEl.textContent = `الحالة: Size = ${nextQueue.length}/${maxSize} | isEmpty = ${empty ? 'True' : 'False'} | isFull = ${full ? 'True' : 'False'}.`;
         logOutput(`Status → Size=${nextQueue.length}/${maxSize} | isEmpty=${empty ? 'True' : 'False'} | isFull=${full ? 'True' : 'False'}.`, 'info');
       } else if (activeOpKey === 'clear') {
         if (nextQueue.length === 0) {
+          playSfx('peek');
           logOutput('Clear() → الطابور فارغ بالفعل.', 'info');
           return;
         }
         snapshotBefore.forEach((_, i) => { nextEffect.beforeGlow[i] = 'حُذف'; });
         nextQueue.length = 0;
+        playSfx('clear');
         lastOpBannerEl.textContent = 'آخر عملية: Clear() — تم حذف جميع العناصر وتفريغ الطابور بالكامل.';
         logOutput('Clear() → تم تفريغ الطابور بنجاح [].', 'ok');
       }
@@ -1511,11 +1638,10 @@ def clear_queue(queue):
     }
 
     runBtnEl.addEventListener('click', runOperation);
-    valueInputEl.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') runOperation();
-    });
+    valueInputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') runOperation(); });
 
     resetBtnEl.addEventListener('click', () => {
+      playSfx('reset');
       beforeQueue = ['10', '25', '40'];
       afterQueue = ['10', '25', '40'];
       visualEffect = { beforeGlow: {}, afterGlow: {}, afterSoft: {} };
@@ -1526,30 +1652,42 @@ def clear_queue(queue):
 
     maxSizeInputEl.addEventListener('change', () => {
       const m = getMaxSize();
+      if (activeOpKey === 'isfull') valueInputEl.value = String(m);
+      playSfx('open');
       renderQueues();
       logOutput(`تم تعديل السعة القصوى (Max Size) إلى ${m}.`, 'info');
     });
 
     flipDirBtnEl.addEventListener('click', () => {
+      playSfx('open');
       isReversed = !isReversed;
       renderQueues();
     });
 
     clearLogBtnEl.addEventListener('click', () => {
+      playSfx('close');
       outputLogEl.innerHTML = '';
     });
 
     function openEditModal() {
+      playSfx('open');
+      modalErrEl.style.display = 'none';
       editFieldsEl.innerHTML = '';
       students.forEach((st, idx) => {
         const group = document.createElement('div');
         group.className = 'edit-group';
 
         const lbl = document.createElement('label');
-        lbl.textContent = `القسم ${idx + 1}:`;
+        lbl.textContent = `الطالبة ${idx + 1}:`;
 
         const row = document.createElement('div');
         row.className = 'edit-row';
+
+        const tagInput = document.createElement('input');
+        tagInput.type = 'text';
+        tagInput.id = `editTag_${idx}`;
+        tagInput.value = st.tag;
+        tagInput.placeholder = 'العنوان فوق الاسم (مثلاً: الطالبة)';
 
         const nameInput = document.createElement('input');
         nameInput.type = 'text';
@@ -1557,63 +1695,98 @@ def clear_queue(queue):
         nameInput.value = st.name;
         nameInput.placeholder = 'اسم الطالبة';
 
+        row.appendChild(tagInput);
+        row.appendChild(nameInput);
+
+        const roleWrap = document.createElement('div');
+        roleWrap.className = 'edit-row-full';
+
         const roleInput = document.createElement('input');
         roleInput.type = 'text';
         roleInput.id = `editRole_${idx}`;
         roleInput.value = st.role;
         roleInput.placeholder = 'وصف دورها';
 
-        row.appendChild(nameInput);
-        row.appendChild(roleInput);
+        roleWrap.appendChild(roleInput);
+
+        const checks = document.createElement('div');
+        checks.className = 'ops-check-grid';
+        ALL_OP_KEYS.forEach((opKey) => {
+          const item = document.createElement('label');
+          item.className = 'ops-check-item';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.name = `editOps_${idx}`;
+          cb.value = opKey;
+          cb.checked = st.ops.includes(opKey);
+          const span = document.createElement('span');
+          span.textContent = OPERATIONS[opKey].short;
+          item.appendChild(cb);
+          item.appendChild(span);
+          checks.appendChild(item);
+        });
+
         group.appendChild(lbl);
         group.appendChild(row);
+        group.appendChild(roleWrap);
+        group.appendChild(checks);
         editFieldsEl.appendChild(group);
       });
       editModalEl.classList.add('open');
     }
 
-    function closeEditModal() {
-      editModalEl.classList.remove('open');
-    }
+    function closeEditModal() { editModalEl.classList.remove('open'); }
 
     openEditBtnEl.addEventListener('click', openEditModal);
-    cancelNamesBtnEl.addEventListener('click', closeEditModal);
-    editModalEl.addEventListener('click', (e) => {
-      if (e.target === editModalEl) closeEditModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeEditModal();
-    });
+    cancelNamesBtnEl.addEventListener('click', () => { playSfx('close'); closeEditModal(); });
+    editModalEl.addEventListener('click', (e) => { if (e.target === editModalEl) { playSfx('close'); closeEditModal(); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && editModalEl.classList.contains('open')) { playSfx('close'); closeEditModal(); } });
 
     saveNamesBtnEl.addEventListener('click', () => {
-      students = students.map((st, idx) => {
+      const updated = [];
+      for (let idx = 0; idx < students.length; idx++) {
+        const tagVal = document.getElementById(`editTag_${idx}`).value.trim();
         const nameVal = document.getElementById(`editName_${idx}`).value.trim();
         const roleVal = document.getElementById(`editRole_${idx}`).value.trim();
-        return {
+        const selectedOps = Array.from(document.querySelectorAll(`input[name="editOps_${idx}"]:checked`)).map((el) => el.value);
+        if (selectedOps.length === 0) {
+          playSfx('error');
+          modalErrEl.textContent = `اختر أداة واحدة على الأقل للطالبة ${idx + 1}.`;
+          modalErrEl.style.display = 'block';
+          return;
+        }
+        updated.push({
+          tag: tagVal || DEFAULT_STUDENTS[idx].tag,
           name: nameVal || DEFAULT_STUDENTS[idx].name,
-          role: roleVal || DEFAULT_STUDENTS[idx].role,
-          ops: st.ops.slice()
-        };
-      });
+          role: roleVal || selectedOps.map((k) => OPERATIONS[k].short).join(' / '),
+          ops: selectedOps
+        });
+      }
+      students = updated;
+      if (activeOpKey && !students[activeStudentIdx].ops.includes(activeOpKey)) activeOpKey = null;
       saveStudents(students);
+      playSfx('save');
       renderStudentTabs();
-      renderActiveSection();
+      renderToolsArea();
       closeEditModal();
-      logOutput('تم تحديث أسماء الطالبات وحفظها بنجاح.', 'ok');
+      logOutput('تم تحديث أسماء الطالبات وتوزيع الأدوات بنجاح.', 'ok');
     });
 
     resetNamesBtnEl.addEventListener('click', () => {
       students = cloneDefaults();
+      activeOpKey = null;
       saveStudents(students);
+      playSfx('reset');
       openEditModal();
       renderStudentTabs();
-      renderActiveSection();
+      renderToolsArea();
     });
 
+    renderSoundButton();
     renderStudentTabs();
-    renderActiveSection();
+    renderToolsArea();
     renderQueues();
-    logOutput('الموقع جاهز للعرض! اضغطي Run للتنفيذ ومشاهدة التوهج الأبيض.', 'info');
+    logOutput('الموقع جاهز للعرض! اختاري اسم الطالبة ثم اضغطي على أي أداة لإظهار كودها.', 'info');
   </script>
 </body>
 </html>
