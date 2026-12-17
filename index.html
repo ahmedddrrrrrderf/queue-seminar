@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر الطابور الوردي | Queue Seminar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: linear-gradient(145deg, #fff5fa 0%, #ffe6f2 50%, #f5e9ff 100%);
+      --card: #ffffff;
+      --border: #fbcfe8;
+      --border-strong: #f472b6;
+      --blush: #fff2f8;
+      --pink-soft: #fce7f3;
+      --pink-main: #ec4899;
+      --pink-hover: #db2777;
+      --pink-deep: #be185d;
+      --lilac: #a855f7;
+      --lilac-soft: #f3e8ff;
+      --text-main: #5b234f;
+      --text-muted: #8e5a82;
+
+      /* خلفية ساحة الطابور: وردي باستيل أغنى قليلاً ليظهر التوهج الأبيض بوضوح تام */
+      --stage-bg: linear-gradient(135deg, #f497bc 0%, #f3b2d2 52%, #dfb4f8 100%);
+      --stage-border: #ec6ba4;
+
+      /* صندوق كود فاتح وناعم غير عتم */
+      --code-bg: #fff6fa;
+      --code-header: #fce7f3;
+
+      --ok-bg: #ecfdf5;
+      --ok-text: #047857;
+      --ok-border: #a7f3d0;
+      --err-bg: #fff1f2;
+      --err-text: #be123c;
+      --err-border: #fecdd3;
+      --info-bg: #fdf2f8;
+      --info-text: #9d174d;
+      --info-border: #fbcfe8;
+
+      --shadow-card: 0 12px 30px rgba(236, 72, 153, 0.10);
+      --shadow-btn: 0 8px 18px rgba(236, 72, 153, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 20px 26px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .header-title h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .fifo-pill {
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      direction: ltr;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .edit-names-btn {
+      font-family: inherit;
+      background: var(--blush);
+      color: var(--pink-deep);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .edit-names-btn:hover {
+      background: var(--pink-soft);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .tabs-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+
+    .tabs-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding-right: 4px;
+    }
+
+    .student-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .student-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .student-btn {
+      font-family: inherit;
+      background: var(--blush);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      cursor: pointer;
+      text-align: center;
+      color: var(--text-main);
+      transition: all 0.22s ease;
+    }
+
+    .student-btn:hover {
+      background: var(--pink-soft);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .student-btn.active {
+      background: linear-gradient(135deg, #f472b6 0%, #ec4899 65%, #d946ef 100%);
+      border-color: #db2777;
+      color: #ffffff;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .student-btn .st-num {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--pink-deep);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .student-btn.active .st-num {
+      background: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    .student-btn .st-name {
+      display: block;
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+
+    .student-btn .st-role {
+      display: block;
+      font-size: 0.82rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px dashed var(--border);
+      padding-bottom: 10px;
+    }
+
+    .card-head h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+    }
+
+    .badge {
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .sub-ops {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .op-chip {
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .op-chip:hover {
+      background: var(--pink-soft);
+      border-color: var(--border-strong);
+    }
+
+    .op-chip.active {
+      background: var(--pink-soft);
+      border-color: var(--pink-main);
+      color: var(--pink-deep);
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.16);
+    }
+
+    .op-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      background: var(--blush);
+      padding: 10px 14px;
+      border-radius: 14px;
+      border-right: 4px solid var(--pink-main);
+    }
+
+    .control-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .value-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .value-input:focus {
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.22);
+    }
+
+    .value-input:disabled {
+      background: #fdf2f8;
+      color: #b48aaa;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .run-btn {
+      flex: 1;
+      min-width: 170px;
+      font-family: inherit;
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .run-btn:hover {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn {
+      font-family: inherit;
+      background: var(--blush);
+      color: var(--pink-deep);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .secondary-btn:hover {
+      background: var(--pink-soft);
+      border-color: var(--border-strong);
+    }
+
+    .queue-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .max-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .max-input {
+      width: 58px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-family: inherit;
+      text-align: center;
+      color: var(--pink-deep);
+      font-weight: 800;
+      background: #fff;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-pill {
+      background: var(--blush);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .stat-pill span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-pill strong {
+      font-size: 1.06rem;
+      color: var(--pink-deep);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .last-op-banner {
+      background: var(--lilac-soft);
+      color: #6b21a8;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .queue-stage {
+      background: var(--stage-bg);
+      border: 2px solid var(--stage-border);
+      border-radius: 20px;
+      padding: 14px 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.35);
+    }
+
+    .queue-stage:last-child {
+      margin-bottom: 0;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .stage-title {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--pink-deep);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(190, 24, 93, 0.12);
+    }
+
+    .flow-labels {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: #5b1846;
+      padding: 5px 4px 0;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .flow-labels span {
+      unicode-bidi: isolate;
+      background: rgba(255, 255, 255, 0.48);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .queue-scroll {
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .queue-track {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+      min-height: 132px;
+      padding: 36px 20px;
+      direction: ltr;
+    }
+
+    .queue-track.dir-rtl {
+      flex-direction: row-reverse;
+    }
+
+    .empty-msg {
+      width: 100%;
+      text-align: center;
+      color: #6b1d4a;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1.5px dashed rgba(190, 24, 93, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      direction: rtl;
+    }
+
+    .q-item {
+      position: relative;
+      min-width: 78px;
+      height: 70px;
+      padding: 0 14px;
+      background: rgba(255, 242, 248, 0.92);
+      border: 2.5px solid #f472b6;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--pink-deep);
+      box-shadow: 0 6px 14px rgba(190, 24, 93, 0.14);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .q-item .idx {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: -2px;
+    }
+
+    .q-item.is-front {
+      border-color: #ec4899;
+    }
+
+    .q-item.is-rear {
+      border-color: #a855f7;
+    }
+
+    .shine-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* التوهج الأبيض المشعّ للعنصر المتغيّر */
+    .q-item.is-glow {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #be185d;
+      transform: translateY(-2px) scale(1.07);
+      z-index: 4;
+      animation: whiteGlowPulse 1.65s ease-in-out infinite;
+    }
+
+    .q-item.is-glow .shine-layer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        110deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.96) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: whiteSweep 2.1s ease-in-out infinite;
+    }
+
+    .q-item.is-glow-soft {
+      background: #fffdff;
+      border-color: rgba(255, 255, 255, 0.95);
+      z-index: 2;
+      box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.9),
+        0 0 18px 6px rgba(255, 255, 255, 0.8);
+    }
+
+    @keyframes whiteGlowPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 3px rgba(255, 255, 255, 0.98),
+          0 0 20px 8px rgba(255, 255, 255, 0.96),
+          0 0 38px 14px rgba(255, 255, 255, 0.78);
+      }
+      50% {
+        box-shadow:
+          0 0 0 5px rgba(255, 255, 255, 1),
+          0 0 30px 12px rgba(255, 255, 255, 1),
+          0 0 54px 20px rgba(255, 255, 255, 0.94);
+      }
+    }
+
+    @keyframes whiteSweep {
+      0% { left: -120%; }
+      55%, 100% { left: 140%; }
+    }
+
+    .ptr-tag {
+      position: absolute;
+      top: -24px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #ffffff;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(157, 23, 77, 0.18);
+    }
+
+    .ptr-front { background: #ec4899; }
+    .ptr-rear { background: #a855f7; }
+    .ptr-both { background: linear-gradient(90deg, #ec4899, #a855f7); }
+
+    .change-tag {
+      position: absolute;
+      bottom: -25px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--pink-deep);
+      white-space: nowrap;
+      direction: rtl;
+      box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.98),
+        0 2px 6px rgba(190, 24, 93, 0.16);
+    }
+
+    /* كود بايثون فاتح ومتناسق */
+    .code-wrap {
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--code-bg);
+    }
+
+    .code-topbar {
+      background: var(--code-header);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border);
+      direction: ltr;
+    }
+
+    .code-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .code-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-1 { background: #fb7185; }
+    .dot-2 { background: #f472b6; }
+    .dot-3 { background: #c084fc; }
+
+    .code-file {
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+    }
+
+    .code-box {
+      direction: ltr;
+      text-align: left;
+      background: var(--code-bg);
+      color: #5b234f;
+      font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+      font-size: 0.85rem;
+      padding: 16px;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.72;
+    }
+
+    .tok-com { color: #9c7295; font-style: italic; }
+    .tok-kw { color: #db2777; font-weight: 600; }
+    .tok-str { color: #9333ea; }
+    .tok-fn { color: #be123c; font-weight: 600; }
+    .tok-num { color: #0e7490; font-weight: 600; }
+
+    .output-log {
+      max-height: 270px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 4px;
+    }
+
+    .log-item {
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1.5px solid transparent;
+    }
+
+    .log-item.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .log-item.err {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: var(--err-border);
+    }
+
+    .log-item.info {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-color: var(--info-border);
+    }
+
+    .log-time {
+      font-size: 0.72rem;
+      opacity: 0.75;
+      direction: ltr;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(244, 114, 182, 0.28);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 50px rgba(219, 39, 119, 0.22);
+    }
+
+    .modal-card h3 {
+      color: var(--pink-deep);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .modal-card p {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+    }
+
+    .edit-group {
+      background: var(--blush);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .edit-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-bottom: 4px;
+    }
+
+    .edit-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 8px;
+    }
+
+    .edit-row input {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .edit-row input:focus {
+      border-color: var(--pink-main);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-title">
+        <h1><span>&#127800;</span> مختبر الطابور التفاعلي (Queue)</h1>
+        <p>تطبيق عملي لسيمنار هياكل البيانات — يعرض حالة الطابور قبل وبعد مع توهج أبيض للتغييرات</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="openEditBtn" class="edit-names-btn">&#9998; تعديل أسماء الطالبات</button>
+        <div class="fifo-pill">FIFO: First In, First Out</div>
+      </div>
+    </header>
+
+    <section class="tabs-card">
+      <div class="tabs-label">اختاري اسم الطالبة للانتقال إلى جزئها في العرض العملي:</div>
+      <div class="student-tabs" id="studentTabs"></div>
+    </section>
+
+    <div class="main-grid">
+      <div>
+        <section class="card">
+          <div class="card-head">
+            <h2 id="activeTitle">العملية</h2>
+            <span class="badge" id="complexityBadge">Time: O(1)</span>
+          </div>
+
+          <div class="sub-ops" id="subOpsBar"></div>
+          <p class="op-desc" id="activeDesc"></p>
+
+          <div class="control-box">
+            <label class="input-label" for="valueInput" id="inputHint">أدخلي قيمة أو رقم لتنفيذ العملية:</label>
+            <input type="text" id="valueInput" class="value-input" placeholder="مثال: 55" />
+            <div class="btn-row">
+              <button type="button" id="runBtn" class="run-btn">Run | تنفيذ العملية</button>
+              <button type="button" id="resetBtn" class="secondary-btn">إعادة [10, 25, 40]</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>الطابور (قبل العملية / بعد العملية)</h2>
+            <div class="queue-toolbar">
+              <div class="max-wrap">
+                <label for="maxSizeInput">Max:</label>
+                <input type="number" id="maxSizeInput" class="max-input" min="1" max="12" value="7" />
+              </div>
+              <button type="button" id="flipDirBtn" class="secondary-btn" style="padding:5px 12px; font-size:0.78rem;">عكس الاتجاه</button>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-pill">
+              <span>Size / Max</span>
+              <strong id="sizeDisplay">3 / 7</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Front (الأمام)</span>
+              <strong id="frontDisplay">10</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Rear (الخلف)</span>
+              <strong id="rearDisplay">40</strong>
+            </div>
+          </div>
+
+          <div class="last-op-banner" id="lastOpBanner">
+            الحالة الابتدائية جاهزة — اضغطي Run لمشاهدة التوهج الأبيض عند التغيير.
+          </div>
+
+          <div class="queue-stage">
+            <div class="stage-header">
+              <span class="stage-title">قبل العملية (Before)</span>
+            </div>
+            <div class="flow-labels" id="flowBefore"></div>
+            <div class="queue-scroll">
+              <div class="queue-track" id="beforeTrack"></div>
+            </div>
+          </div>
+
+          <div class="queue-stage">
+            <div class="stage-header">
+              <span class="stage-title">بعد العملية (After) — العنصر المتغيّر يتوهج بالأبيض</span>
+            </div>
+            <div class="flow-labels" id="flowAfter"></div>
+            <div class="queue-scroll">
+              <div class="queue-track" id="afterTrack"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section class="card">
+          <div class="card-head">
+            <h2>كود بايثون (Python Code)</h2>
+            <span class="badge" id="activeBadge">enqueue.py</span>
+          </div>
+          <div class="code-wrap">
+            <div class="code-topbar">
+              <div class="code-dots">
+                <span class="dot-1"></span>
+                <span class="dot-2"></span>
+                <span class="dot-3"></span>
+              </div>
+              <span class="code-file" id="codeFileLabel">enqueue.py</span>
+            </div>
+            <pre class="code-box" id="codeBlock"></pre>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>سجل المخرجات (Output)</h2>
+            <button type="button" id="clearLogBtn" class="secondary-btn" style="padding:4px 12px; font-size:0.78rem;">مسح السجل</button>
+          </div>
+          <div class="output-log" id="outputLog"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="footer-note">يعمل مباشرة في المتصفح بدون إنترنت (HTML / CSS / JavaScript) — جاهز للعرض العملي أو الرفع على GitHub Pages</div>
+  </div>
+
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">تعديل أسماء الطالبات الثلاث</h3>
+      <p>التعديلات تُحفظ تلقائياً في المتصفح، ويمكنك تعديلها بأي وقت بعد استلام تقسيم التقرير.</p>
+      <div id="editFields"></div>
+      <div class="modal-actions">
+        <button type="button" id="saveNamesBtn" class="run-btn" style="padding:9px 16px; font-size:0.92rem;">حفظ الأسماء</button>
+        <button type="button" id="resetNamesBtn" class="secondary-btn">الافتراضي</button>
+        <button type="button" id="cancelNamesBtn" class="secondary-btn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const OPERATIONS = {
+      enqueue: {
+        label: 'Enqueue (إضافة)',
+        title: 'إضافة عنصر إلى الطابور (Enqueue)',
+        file: 'enqueue.py',
+        complexity: 'Time: O(1)',
+        needsInput: true,
+        inputLabel: 'أدخلي رقماً أو قيمة لإضافتها إلى نهاية الطابور (Rear):',
+        placeholder: 'مثال: 55',
+        desc: 'تُضيف عنصراً جديداً إلى مؤخرة الطابور (Rear) تطبيقاً لمبدأ FIFO. يتوهج العنصر المضاف بالأبيض في صف "بعد" لتوضيح موقعه الجديد.',
+        code: `# إضافة عنصر في نهاية الطابور (Rear)
+def enqueue(queue, item, max_size):
+    if len(queue) >= max_size:
+        return "Queue Overflow! الطابور ممتلئ"
+    queue.append(item)
+    return f"Enqueued: {item}"
+
+# تنفيذ:
+# enqueue(queue, value, max_size)`
+      },
+      isfull: {
+        label: 'isFull (فحص الامتلاء)',
+        title: 'فحص امتلاء الطابور (isFull)',
+        file: 'is_full.py',
+        complexity: 'Time: O(1)',
+        needsInput: false,
+        inputLabel: 'لا تحتاج إدخال قيمة — اضغطي Run لفحص الامتلاء:',
+        placeholder: 'لا يحتاج إدخال قيمة',
+        desc: 'تتحقق مما إذا وصل عدد العناصر إلى السعة القصوى (Max Size) لتفادي حدوث Queue Overflow قبل الإضافة.',
+        code: `# فحص هل الطابور ممتلئ أم لا
+def is_full(queue, max_size):
+    if len(queue) >= max_size:
+        return True   # ممتلئ (Overflow)
+    return False      # متاح للإضافة`
+      },
+      dequeue: {
+        label: 'Dequeue (حذف)',
+        title: 'حذف أول عنصر (Dequeue)',
+        file: 'dequeue.py',
+        complexity: 'List: O(n) | Deque: O(1)',
+        needsInput: false,
+        inputLabel: 'لا تحتاج إدخال قيمة — تحذف العنصر الموجود في Front تلقائياً:',
+        placeholder: 'اضغطي Run لحذف أول عنصر',
+        desc: 'تحذف أول عنصر دخل للطابور (Front). يتوهج العنصر المحذوف في صف "قبل"، بينما يتوهج العنصر الذي تقدم ليصبح Front جديد في صف "بعد".',
+        code: `# حذف أول عنصر من مقدمة الطابور (Front)
+def dequeue(queue):
+    if len(queue) == 0:
+        return "Queue Underflow! الطابور فارغ"
+    removed = queue.pop(0)
+    return f"Dequeued: {removed}"
+
+# باستخدام collections.deque تصبح popleft() بزمن O(1)`
+      },
+      peek: {
+        label: 'Peek / Front (معاينة)',
+        title: 'معاينة العنصر الأول (Peek / Front)',
+        file: 'peek.py',
+        complexity: 'Time: O(1)',
+        needsInput: false,
+        inputLabel: 'لا تحتاج إدخال قيمة — تعرض العنصر الأول دون حذفه:',
+        placeholder: 'اضغطي Run لمعاينة Front',
+        desc: 'تُظهر قيمة العنصر الموجود في بداية الطابور (Front) دون حذفه منه. يتوهج العنصر الأول بالأبيض لتوضيح المعاينة.',
+        code: `# عرض العنصر الأول دون حذفه
+def peek(queue):
+    if len(queue) == 0:
+        return "الطابور فارغ لا يوجد Front"
+    return f"Front Element: {queue[0]}"`
+      },
+      search: {
+        label: 'Search / Index (بحث)',
+        title: 'البحث عن موقع عنصر (Search / Index)',
+        file: 'search.py',
+        complexity: 'Time: O(n)',
+        needsInput: true,
+        inputLabel: 'أدخلي القيمة المطلوب البحث عن موقعها داخل الطابور:',
+        placeholder: 'مثال: 25',
+        desc: 'تبحث دالة index() عن العنصر وتُعيد موقعه بدءاً من الصفر (0 عند Front). إذا وُجد العنصر يتوهج مربعه بالأبيض.',
+        code: `# البحث عن موقع عنصر داخل الطابور
+def find_item(queue, target):
+    if target in queue:
+        idx = queue.index(target)
+        return f"Found at index {idx}"
+    return f"{target} غير موجود في الطابور"`
+      },
+      status: {
+        label: 'Size & isEmpty (الحالة)',
+        title: 'فحص الحجم والفراغ (Size & isEmpty)',
+        file: 'status.py',
+        complexity: 'Time: O(1)',
+        needsInput: false,
+        inputLabel: 'اضغطي Run لمعرفة عدد العناصر وحالة الفراغ:',
+        placeholder: 'لا يحتاج إدخال قيمة',
+        desc: 'تحسب عدد العناصر الموجودة حالياً داخل الطابور (Size) وتتحقق إن كان الطابور فارغاً (isEmpty) قبل تنفيذ الحذف.',
+        code: `# فحص عدد العناصر وهل الطابور فارغ
+def queue_status(queue):
+    size = len(queue)
+    is_empty = (size == 0)
+    return size, is_empty`
+      },
+      clear: {
+        label: 'Clear (تفريغ)',
+        title: 'تفريغ الطابور بالكامل (Clear)',
+        file: 'clear.py',
+        complexity: 'Time: O(n)',
+        needsInput: false,
+        inputLabel: 'اضغطي Run لحذف جميع العناصر دفعة واحدة:',
+        placeholder: 'لا يحتاج إدخال قيمة',
+        desc: 'تُفرّغ دالة clear() جميع العناصر من الطابور ليصبح فارغاً وجاهزاً لإدخالات جديدة.',
+        code: `# تفريغ الطابور بالكامل
+def clear_queue(queue):
+    queue.clear()
+    return "تم تفريغ الطابور بنجاح []"`
+      }
+    };
+
+    const DEFAULT_STUDENTS = [
+      { name: 'الطالبة 1', role: 'الإضافة وفحص الامتلاء (Enqueue / isFull)', ops: ['enqueue', 'isfull'] },
+      { name: 'الطالبة 2', role: 'الحذف والمعاينة (Dequeue / Peek)', ops: ['dequeue', 'peek'] },
+      { name: 'الطالبة 3', role: 'البحث والحالة والتفريغ (Search / Clear)', ops: ['search', 'status', 'clear'] }
+    ];
+
+    const STORAGE_KEY = 'queue_seminar_3students_v1';
+
+    function cloneDefaults() {
+      return DEFAULT_STUDENTS.map((s) => ({ name: s.name, role: s.role, ops: s.ops.slice() }));
+    }
+
+    function loadStudents() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefaults();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length !== 3) return cloneDefaults();
+        return DEFAULT_STUDENTS.map((def, i) => ({
+          name: (parsed[i] && typeof parsed[i].name === 'string' && parsed[i].name.trim()) ? parsed[i].name.trim() : def.name,
+          role: (parsed[i] && typeof parsed[i].role === 'string' && parsed[i].role.trim()) ? parsed[i].role.trim() : def.role,
+          ops: def.ops.slice()
+        }));
+      } catch (e) {
+        return cloneDefaults();
+      }
+    }
+
+    function saveStudents(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        // المتصفح قد يمنع التخزين في بعض أوضاع التصفح المحلي
+      }
+    }
+
+    let students = loadStudents();
+    let activeStudentIdx = 0;
+    let activeOpKey = students[0].ops[0];
+    let isReversed = false;
+
+    let beforeQueue = ['10', '25', '40'];
+    let afterQueue = ['10', '25', '40'];
+    let visualEffect = { beforeGlow: {}, afterGlow: {}, afterSoft: {} };
+
+    const studentTabsEl = document.getElementById('studentTabs');
+    const subOpsBarEl = document.getElementById('subOpsBar');
+    const activeTitleEl = document.getElementById('activeTitle');
+    const complexityBadgeEl = document.getElementById('complexityBadge');
+    const activeDescEl = document.getElementById('activeDesc');
+    const inputHintEl = document.getElementById('inputHint');
+    const valueInputEl = document.getElementById('valueInput');
+    const runBtnEl = document.getElementById('runBtn');
+    const resetBtnEl = document.getElementById('resetBtn');
+    const maxSizeInputEl = document.getElementById('maxSizeInput');
+    const flipDirBtnEl = document.getElementById('flipDirBtn');
+    const sizeDisplayEl = document.getElementById('sizeDisplay');
+    const frontDisplayEl = document.getElementById('frontDisplay');
+    const rearDisplayEl = document.getElementById('rearDisplay');
+    const lastOpBannerEl = document.getElementById('lastOpBanner');
+    const flowBeforeEl = document.getElementById('flowBefore');
+    const flowAfterEl = document.getElementById('flowAfter');
+    const beforeTrackEl = document.getElementById('beforeTrack');
+    const afterTrackEl = document.getElementById('afterTrack');
+    const activeBadgeEl = document.getElementById('activeBadge');
+    const codeFileLabelEl = document.getElementById('codeFileLabel');
+    const codeBlockEl = document.getElementById('codeBlock');
+    const outputLogEl = document.getElementById('outputLog');
+    const clearLogBtnEl = document.getElementById('clearLogBtn');
+
+    const editModalEl = document.getElementById('editModal');
+    const openEditBtnEl = document.getElementById('openEditBtn');
+    const editFieldsEl = document.getElementById('editFields');
+    const saveNamesBtnEl = document.getElementById('saveNamesBtn');
+    const resetNamesBtnEl = document.getElementById('resetNamesBtn');
+    const cancelNamesBtnEl = document.getElementById('cancelNamesBtn');
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightPython(code) {
+      const tokenRegex = /(#.*$|f?(?:"[^"]*"|'[^']*')|\b(?:def|if|else|elif|return|in|and|or|not|True|False)\b|\b(?:len|print|append|pop|index|clear)\b|\b\d+\b)/gm;
+      let result = '';
+      let lastIndex = 0;
+      let match;
+
+      while ((match = tokenRegex.exec(code)) !== null) {
+        result += escapeHtml(code.slice(lastIndex, match.index));
+        const tok = match[0];
+        let cls = '';
+        if (tok.startsWith('#')) cls = 'tok-com';
+        else if (tok.startsWith('"') || tok.startsWith("'") || tok.startsWith('f"') || tok.startsWith("f'")) cls = 'tok-str';
+        else if (/^(def|if|else|elif|return|in|and|or|not|True|False)$/.test(tok)) cls = 'tok-kw';
+        else if (/^(len|print|append|pop|index|clear)$/.test(tok)) cls = 'tok-fn';
+        else if (/^\d+$/.test(tok)) cls = 'tok-num';
+
+        result += cls ? `<span class="${cls}">${escapeHtml(tok)}</span>` : escapeHtml(tok);
+        lastIndex = tokenRegex.lastIndex;
+      }
+
+      result += escapeHtml(code.slice(lastIndex));
+      return result;
+    }
+
+    function getMaxSize() {
+      const val = parseInt(maxSizeInputEl.value, 10);
+      if (Number.isNaN(val) || val < 1) {
+        maxSizeInputEl.value = 1;
+        return 1;
+      }
+      if (val > 12) {
+        maxSizeInputEl.value = 12;
+        return 12;
+      }
+      return val;
+    }
+
+    function logOutput(message, type = 'info') {
+      const item = document.createElement('div');
+      item.className = `log-item ${type}`;
+
+      const msgSpan = document.createElement('span');
+      msgSpan.textContent = message;
+
+      const timeSpan = document.createElement('span');
+      timeSpan.className = 'log-time';
+      timeSpan.textContent = new Date().toLocaleTimeString('en-GB', { hour12: false });
+
+      item.appendChild(msgSpan);
+      item.appendChild(timeSpan);
+      outputLogEl.prepend(item);
+    }
+
+    function renderStudentTabs() {
+      studentTabsEl.innerHTML = '';
+      students.forEach((st, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'student-btn' + (idx === activeStudentIdx ? ' active' : '');
+
+        const num = document.createElement('span');
+        num.className = 'st-num';
+        num.textContent = `القسم ${idx + 1}`;
+
+        const name = document.createElement('span');
+        name.className = 'st-name';
+        name.textContent = st.name;
+
+        const role = document.createElement('span');
+        role.className = 'st-role';
+        role.textContent = st.role;
+
+        btn.appendChild(num);
+        btn.appendChild(name);
+        btn.appendChild(role);
+
+        btn.addEventListener('click', () => {
+          activeStudentIdx = idx;
+          activeOpKey = st.ops[0];
+          renderStudentTabs();
+          renderActiveSection();
+        });
+
+        studentTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderActiveSection() {
+      const st = students[activeStudentIdx];
+      const op = OPERATIONS[activeOpKey];
+
+      subOpsBarEl.innerHTML = '';
+      st.ops.forEach((key) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'op-chip' + (key === activeOpKey ? ' active' : '');
+        chip.textContent = OPERATIONS[key].label;
+        chip.addEventListener('click', () => {
+          activeOpKey = key;
+          renderActiveSection();
+        });
+        subOpsBarEl.appendChild(chip);
+      });
+
+      activeTitleEl.textContent = `${st.name} — ${op.title}`;
+      complexityBadgeEl.textContent = op.complexity;
+      activeDescEl.textContent = op.desc;
+      inputHintEl.textContent = op.inputLabel;
+      valueInputEl.placeholder = op.placeholder;
+      valueInputEl.disabled = !op.needsInput;
+      if (!op.needsInput) valueInputEl.value = '';
+      else valueInputEl.focus();
+
+      activeBadgeEl.textContent = op.file;
+      codeFileLabelEl.textContent = op.file;
+      codeBlockEl.innerHTML = highlightPython(op.code);
+    }
+
+    function renderFlowLabels(container) {
+      container.innerHTML = '';
+      const leftSpan = document.createElement('span');
+      const rightSpan = document.createElement('span');
+
+      if (!isReversed) {
+        leftSpan.textContent = '\u2190 Dequeue / Front (خروج)';
+        rightSpan.textContent = '(دخول) Enqueue / Rear \u2190';
+      } else {
+        leftSpan.textContent = '\u2192 Enqueue / Rear (دخول)';
+        rightSpan.textContent = '(خروج) Dequeue / Front \u2192';
+      }
+
+      container.appendChild(leftSpan);
+      container.appendChild(rightSpan);
+    }
+
+    function renderTrack(container, arr, glowMap, softMap, emptyText) {
+      container.classList.toggle('dir-rtl', isReversed);
+      container.innerHTML = '';
+
+      if (arr.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-msg';
+        empty.textContent = emptyText;
+        container.appendChild(empty);
+        return;
+      }
+
+      arr.forEach((val, idx) => {
+        const box = document.createElement('div');
+        box.className = 'q-item';
+
+        const isFront = idx === 0;
+        const isRear = idx === arr.length - 1;
+        if (isFront) box.classList.add('is-front');
+        if (isRear) box.classList.add('is-rear');
+
+        if (glowMap[idx]) box.classList.add('is-glow');
+        else if (softMap && softMap[idx]) box.classList.add('is-glow-soft');
+
+        const shine = document.createElement('span');
+        shine.className = 'shine-layer';
+        box.appendChild(shine);
+
+        if (isFront && isRear) {
+          const ptr = document.createElement('span');
+          ptr.className = 'ptr-tag ptr-both';
+          ptr.textContent = 'Front / Rear';
+          box.appendChild(ptr);
+        } else if (isFront) {
+          const ptr = document.createElement('span');
+          ptr.className = 'ptr-tag ptr-front';
+          ptr.textContent = 'Front';
+          box.appendChild(ptr);
+        } else if (isRear) {
+          const ptr = document.createElement('span');
+          ptr.className = 'ptr-tag ptr-rear';
+          ptr.textContent = 'Rear';
+          box.appendChild(ptr);
+        }
+
+        const valEl = document.createElement('span');
+        valEl.textContent = val;
+
+        const idxEl = document.createElement('span');
+        idxEl.className = 'idx';
+        idxEl.textContent = `[${idx}]`;
+
+        box.appendChild(valEl);
+        box.appendChild(idxEl);
+
+        const badgeLabel = glowMap[idx] || (softMap && softMap[idx]);
+        if (badgeLabel) {
+          const ch = document.createElement('span');
+          ch.className = 'change-tag';
+          ch.textContent = badgeLabel;
+          box.appendChild(ch);
+        }
+
+        container.appendChild(box);
+      });
+    }
+
+    function renderQueues() {
+      const maxSize = getMaxSize();
+      sizeDisplayEl.textContent = `${afterQueue.length} / ${maxSize}`;
+      frontDisplayEl.textContent = afterQueue.length > 0 ? afterQueue[0] : 'None';
+      rearDisplayEl.textContent = afterQueue.length > 0 ? afterQueue[afterQueue.length - 1] : 'None';
+
+      renderFlowLabels(flowBeforeEl);
+      renderFlowLabels(flowAfterEl);
+
+      renderTrack(beforeTrackEl, beforeQueue, visualEffect.beforeGlow, {}, 'كان الطابور فارغاً قبل العملية []');
+      renderTrack(afterTrackEl, afterQueue, visualEffect.afterGlow, visualEffect.afterSoft, 'الطابور فارغ حالياً []');
+    }
+
+    function runOperation() {
+      const maxSize = getMaxSize();
+      const inputVal = valueInputEl.value.trim();
+      const snapshotBefore = afterQueue.slice();
+      const nextQueue = afterQueue.slice();
+      const nextEffect = { beforeGlow: {}, afterGlow: {}, afterSoft: {} };
+
+      if (activeOpKey === 'enqueue') {
+        if (!inputVal) {
+          logOutput('يرجى إدخال قيمة أو رقم في الحقل قبل الضغط على Run.', 'err');
+          valueInputEl.focus();
+          return;
+        }
+        if (nextQueue.length >= maxSize) {
+          lastOpBannerEl.textContent = `Queue Overflow! لم يُضف العنصر "${inputVal}" لأن الطابور ممتلئ (${maxSize}).`;
+          logOutput(`Queue Overflow! الطابور ممتلئ بالسعة القصوى (${maxSize}).`, 'err');
+          return;
+        }
+        nextQueue.push(inputVal);
+        nextEffect.afterGlow[nextQueue.length - 1] = 'جديد';
+        valueInputEl.value = '';
+        valueInputEl.focus();
+        lastOpBannerEl.textContent = `آخر عملية: Enqueue(${inputVal}) — أُضيف في مؤخرة الطابور وتوهج بالأبيض عند [${nextQueue.length - 1}].`;
+        logOutput(`Enqueue(${inputVal}) → أُضيف في Rear عند الموقع [${nextQueue.length - 1}].`, 'ok');
+      } else if (activeOpKey === 'isfull') {
+        const full = nextQueue.length >= maxSize;
+        if (full && nextQueue.length > 0) {
+          nextQueue.forEach((_, i) => { nextEffect.afterGlow[i] = 'ممتلئ'; });
+        }
+        lastOpBannerEl.textContent = `آخر عملية: isFull() → النتيجة ${full ? 'True (ممتلئ)' : 'False (يسمح بالإضافة)'}.`;
+        logOutput(`isFull() → ${full ? 'True (وصل للسعة القصوى)' : 'False (يوجد مجال للإضافة)'} [${nextQueue.length}/${maxSize}].`, 'info');
+      } else if (activeOpKey === 'dequeue') {
+        if (nextQueue.length === 0) {
+          lastOpBannerEl.textContent = 'Queue Underflow! لا يمكن الحذف لأن الطابور فارغ.';
+          logOutput('Queue Underflow! الطابور فارغ ولا يوجد عنصر لحذفه.', 'err');
+          return;
+        }
+        const removed = nextQueue.shift();
+        nextEffect.beforeGlow[0] = 'حُذف';
+        if (nextQueue.length > 0) {
+          nextEffect.afterGlow[0] = 'Front جديد';
+          for (let i = 1; i < nextQueue.length; i++) {
+            nextEffect.afterSoft[i] = 'تحرّك';
+          }
+        }
+        lastOpBannerEl.textContent = `آخر عملية: Dequeue() — حُذف "${removed}" من صف قبل وتقدّمت باقي العناصر.`;
+        logOutput(`Dequeue() → تم حذف "${removed}" من مقدمة الطابور (Front).`, 'ok');
+      } else if (activeOpKey === 'peek') {
+        if (nextQueue.length === 0) {
+          lastOpBannerEl.textContent = 'Peek() → الطابور فارغ ولا يوجد عنصر في Front.';
+          logOutput('Peek() → الطابور فارغ، لا يوجد عنصر للمعاينة.', 'err');
+          return;
+        }
+        nextEffect.afterGlow[0] = 'معاينة';
+        lastOpBannerEl.textContent = `آخر عملية: Peek() — العنصر الأول في المقدمة هو "${nextQueue[0]}" دون حذفه.`;
+        logOutput(`Peek() → العنصر في Front هو "${nextQueue[0]}" (دون حذف).`, 'info');
+      } else if (activeOpKey === 'search') {
+        if (!inputVal) {
+          logOutput('يرجى إدخال القيمة المراد البحث عنها في الحقل.', 'err');
+          valueInputEl.focus();
+          return;
+        }
+        const idx = nextQueue.indexOf(inputVal);
+        if (idx === -1) {
+          lastOpBannerEl.textContent = `Search("${inputVal}") — العنصر غير موجود داخل الطابور.`;
+          logOutput(`index("${inputVal}") → العنصر غير موجود داخل الطابور.`, 'err');
+        } else {
+          nextEffect.afterGlow[idx] = 'وُجد هنا';
+          lastOpBannerEl.textContent = `آخر عملية: index("${inputVal}") — وُجد وتوهج بالأبيض عند الموقع [${idx}].`;
+          logOutput(`index("${inputVal}") → وُجد عند الموقع [${idx}] (الترتيب ${idx + 1} من Front).`, 'ok');
+        }
+      } else if (activeOpKey === 'status') {
+        const empty = nextQueue.length === 0;
+        const full = nextQueue.length >= maxSize;
+        if (!empty) {
+          nextEffect.afterGlow[0] = 'Front';
+          if (nextQueue.length > 1) nextEffect.afterSoft[nextQueue.length - 1] = 'Rear';
+        }
+        lastOpBannerEl.textContent = `الحالة: Size = ${nextQueue.length}/${maxSize} | isEmpty = ${empty ? 'True' : 'False'} | isFull = ${full ? 'True' : 'False'}.`;
+        logOutput(`Status → Size=${nextQueue.length}/${maxSize} | isEmpty=${empty ? 'True' : 'False'} | isFull=${full ? 'True' : 'False'}.`, 'info');
+      } else if (activeOpKey === 'clear') {
+        if (nextQueue.length === 0) {
+          logOutput('Clear() → الطابور فارغ بالفعل.', 'info');
+          return;
+        }
+        snapshotBefore.forEach((_, i) => { nextEffect.beforeGlow[i] = 'حُذف'; });
+        nextQueue.length = 0;
+        lastOpBannerEl.textContent = 'آخر عملية: Clear() — تم حذف جميع العناصر وتفريغ الطابور بالكامل.';
+        logOutput('Clear() → تم تفريغ الطابور بنجاح [].', 'ok');
+      }
+
+      beforeQueue = snapshotBefore;
+      afterQueue = nextQueue;
+      visualEffect = nextEffect;
+      renderQueues();
+    }
+
+    runBtnEl.addEventListener('click', runOperation);
+    valueInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') runOperation();
+    });
+
+    resetBtnEl.addEventListener('click', () => {
+      beforeQueue = ['10', '25', '40'];
+      afterQueue = ['10', '25', '40'];
+      visualEffect = { beforeGlow: {}, afterGlow: {}, afterSoft: {} };
+      lastOpBannerEl.textContent = 'تمت إعادة الطابور إلى القيم الابتدائية [10, 25, 40].';
+      renderQueues();
+      logOutput('Reset → إعادة تعيين الطابور إلى [10, 25, 40].', 'info');
+    });
+
+    maxSizeInputEl.addEventListener('change', () => {
+      const m = getMaxSize();
+      renderQueues();
+      logOutput(`تم تعديل السعة القصوى (Max Size) إلى ${m}.`, 'info');
+    });
+
+    flipDirBtnEl.addEventListener('click', () => {
+      isReversed = !isReversed;
+      renderQueues();
+    });
+
+    clearLogBtnEl.addEventListener('click', () => {
+      outputLogEl.innerHTML = '';
+    });
+
+    function openEditModal() {
+      editFieldsEl.innerHTML = '';
+      students.forEach((st, idx) => {
+        const group = document.createElement('div');
+        group.className = 'edit-group';
+
+        const lbl = document.createElement('label');
+        lbl.textContent = `القسم ${idx + 1}:`;
+
+        const row = document.createElement('div');
+        row.className = 'edit-row';
+
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.id = `editName_${idx}`;
+        nameInput.value = st.name;
+        nameInput.placeholder = 'اسم الطالبة';
+
+        const roleInput = document.createElement('input');
+        roleInput.type = 'text';
+        roleInput.id = `editRole_${idx}`;
+        roleInput.value = st.role;
+        roleInput.placeholder = 'وصف دورها';
+
+        row.appendChild(nameInput);
+        row.appendChild(roleInput);
+        group.appendChild(lbl);
+        group.appendChild(row);
+        editFieldsEl.appendChild(group);
+      });
+      editModalEl.classList.add('open');
+    }
+
+    function closeEditModal() {
+      editModalEl.classList.remove('open');
+    }
+
+    openEditBtnEl.addEventListener('click', openEditModal);
+    cancelNamesBtnEl.addEventListener('click', closeEditModal);
+    editModalEl.addEventListener('click', (e) => {
+      if (e.target === editModalEl) closeEditModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeEditModal();
+    });
+
+    saveNamesBtnEl.addEventListener('click', () => {
+      students = students.map((st, idx) => {
+        const nameVal = document.getElementById(`editName_${idx}`).value.trim();
+        const roleVal = document.getElementById(`editRole_${idx}`).value.trim();
+        return {
+          name: nameVal || DEFAULT_STUDENTS[idx].name,
+          role: roleVal || DEFAULT_STUDENTS[idx].role,
+          ops: st.ops.slice()
+        };
+      });
+      saveStudents(students);
+      renderStudentTabs();
+      renderActiveSection();
+      closeEditModal();
+      logOutput('تم تحديث أسماء الطالبات وحفظها بنجاح.', 'ok');
+    });
+
+    resetNamesBtnEl.addEventListener('click', () => {
+      students = cloneDefaults();
+      saveStudents(students);
+      openEditModal();
+      renderStudentTabs();
+      renderActiveSection();
+    });
+
+    renderStudentTabs();
+    renderActiveSection();
+    renderQueues();
+    logOutput('الموقع جاهز للعرض! اضغطي Run للتنفيذ ومشاهدة التوهج الأبيض.', 'info');
+  </script>
+</body>
+</html>
